@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مكتبة أسيوط التكنولوجية | قسم أجهزة كهربائية وإلكترونية</title>
+  <meta name="description" content="مكتبة جامعية مفتوحة للطلبة تضم التلخيصات، ملفات PDF، الفيديوهات، الامتحانات، والأكواد لقسم أجهزة كهربائية وإلكترونية — جامعة أسيوط الجديدة التكنولوجية." />
+  <meta name="theme-color" content="#0f4c81" />
+
+  <!-- خطوط عربية عصرية (تعمل بسلاسة مع بدائل النظام عند عدم وجود إنترنت) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════ متغيرات التصميم والألوان ═══════════ */
+    :root {
+      --bg: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef3f9;
+      --bg-input: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #dce5f0;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --primary-soft: #e0eefb;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-ar: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --bg-card: #131e31;
+      --bg-elevated: #1b2a42;
+      --bg-input: #0f1829;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #253652;
+      --primary: #3b93e6;
+      --primary-hover: #60a8ed;
+      --primary-soft: rgba(59, 147, 230, 0.15);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ar);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea {
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+    }
+
+    button { cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ═══════════ شريط الأدمن النشط ═══════════ */
+    .admin-bar {
+      background: linear-gradient(90deg, #0f172a, #1e3a5f);
+      color: #fff;
+      padding: 8px 0;
+      border-bottom: 2px solid #f59e0b;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .admin-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s;
+    }
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .admin-btn.primary { background: #f59e0b; color: #0f172a; border-color: #f59e0b; font-weight: 700; }
+    .admin-btn.primary:hover { background: #fbbf24; }
+    .admin-btn.danger { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.45); }
+    .admin-btn.danger:hover { background: rgba(239, 68, 68, 0.4); }
+
+    /* ═══════════ الهيدر ═══════════ */
+    header.site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    body.has-admin-bar header.site-header { top: 48px; }
+    @media (max-width: 720px) {
+      body.has-admin-bar header.site-header { top: 0; position: relative; }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f4c81, #0d9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.28);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.18s;
+      font-size: 1.05rem;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .icon-btn.quiet {
+      opacity: 0.65;
+      background: transparent;
+      border-color: transparent;
+    }
+    .icon-btn.quiet:hover {
+      opacity: 1;
+      border-color: var(--border);
+      background: var(--bg-elevated);
+    }
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ═══════════ شريط الإعلان ═══════════ */
+    .announcement-bar {
+      background: var(--amber-soft);
+      color: var(--text);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+      padding: 9px 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .announcement-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ═══════════ الهيرو والبحث ═══════════ */
+    .hero {
+      padding: 28px 0 22px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(13, 148, 136, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(15, 76, 129, 0.14), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-card {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.8vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 auto 18px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto 16px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 46px 13px 42px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+      font-size: 1.1rem;
+    }
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-elevated);
+      border: none;
+      color: var(--text-soft);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .stats-row strong { color: var(--text); }
+
+    /* ═══════════ المحتوى الرئيسي والأقسام ═══════════ */
+    main {
+      flex: 1;
+      padding: 24px 0 48px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0;
+    }
+
+    /* شبكة المواد */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--card-accent, var(--primary));
+    }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--card-accent, var(--primary));
+    }
+    .subject-card.active {
+      border-color: var(--card-accent, var(--primary));
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .subject-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .subject-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .subject-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .subject-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .subject-meta {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .subject-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-admin-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* فلاتر النوع */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s;
+      min-height: 36px;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* شبكة المحتوى */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .item-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .type-summary { background: #dbeafe; color: #1e40af; }
+    .type-pdf { background: #fee2e2; color: #991b1b; }
+    .type-video { background: #f3e8ff; color: #6b21a8; }
+    .type-exam { background: #fef3c7; color: #92400e; }
+    .type-code { background: #dcfce7; color: #166534; }
+    .type-image { background: #ccfbf1; color: #115e59; }
+    [data-theme="dark"] .type-summary { background: rgba(59,130,246,0.2); color: #93c5fd; }
+    [data-theme="dark"] .type-pdf { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    [data-theme="dark"] .type-video { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+    [data-theme="dark"] .type-exam { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    [data-theme="dark"] .type-code { background: rgba(34,197,94,0.2); color: #86efac; }
+    [data-theme="dark"] .type-image { background: rgba(20,184,166,0.2); color: #5eead4; }
+
+    .pin-badge {
+      font-size: 0.72rem;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .item-title {
+      margin: 0;
+      font-size: 1.01rem;
+      font-weight: 800;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .item-title:hover { color: var(--primary); }
+    .item-desc {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* الأزرار العامة */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.16s;
+      min-height: 40px;
+    }
+    .btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; min-height: 32px; border-radius: 8px; }
+    .btn-fav.active { color: #e11d48; border-color: rgba(225,29,72,0.35); background: rgba(225,29,72,0.1); }
+
+    /* حالة فارغة / تحميل */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-soft);
+    }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+    /* ═══════════ النوافذ المنبثقة (Modals) ═══════════ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+    .modal.modal-lg { max-width: 960px; }
+    .modal.modal-sm { max-width: 460px; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-elevated);
+    }
+
+    /* عارض المحتوى */
+    .embed-frame-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .embed-frame-wrap.ratio-16-9 {
+      position: relative;
+      padding-top: 56.25%;
+    }
+    .embed-frame-wrap.ratio-16-9 iframe,
+    .embed-frame-wrap.ratio-16-9 video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .embed-frame-wrap.pdf-view iframe {
+      width: 100%;
+      height: 62vh;
+      min-height: 360px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+    .viewer-img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+    }
+
+    /* تنسيق الملخصات المكتوبة (Markdown) */
+    .md-content {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text);
+    }
+    .md-content h1, .md-content h2, .md-content h3 {
+      margin: 1.1em 0 0.45em;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .md-content h1 { font-size: 1.35rem; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+    .md-content h2 { font-size: 1.16rem; }
+    .md-content h3 { font-size: 1.03rem; }
+    .md-content p { margin: 0.5em 0; }
+    .md-content ul, .md-content ol { padding-right: 22px; margin: 0.5em 0; }
+    .md-content li { margin-bottom: 5px; }
+    .md-content blockquote {
+      margin: 0.8em 0;
+      padding: 10px 14px;
+      border-right: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 8px;
+    }
+    .md-content code {
+      font-family: var(--font-mono);
+      background: var(--bg-elevated);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .md-content th, .md-content td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    .md-content th { background: var(--bg-elevated); font-weight: 800; }
+
+    /* بلوك الكود */
+    .code-box {
+      background: #0d1117;
+      color: #e6edf3;
+      border-radius: 12px;
+      border: 1px solid #30363d;
+      overflow: hidden;
+      margin: 12px 0;
+      direction: ltr;
+      text-align: left;
+    }
+    .code-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      font-size: 0.78rem;
+      color: #8b949e;
+      font-family: var(--font-mono);
+    }
+    .code-box pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    /* النماذج (Forms) */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .form-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    textarea.form-control { min-height: 120px; resize: vertical; line-height: 1.6; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .password-wrap { position: relative; }
+    .password-wrap .form-control { padding-left: 44px; }
+    .pw-toggle {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      padding: 6px;
+      font-size: 1rem;
+    }
+
+    .pw-strength {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .pw-strength-bar {
+      height: 100%;
+      width: 0;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    /* التبويبات */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 9px 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* التنبيهات الداخلية */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+      line-height: 1.55;
+    }
+    .alert-info { background: var(--primary-soft); border-color: rgba(15,76,129,0.2); color: var(--text); }
+    .alert-warn { background: var(--amber-soft); border-color: rgba(217,119,6,0.3); color: var(--text); }
+    .alert-danger { background: var(--danger-soft); border-color: rgba(220,38,38,0.3); color: var(--danger); font-weight: 600; }
+    .alert-success { background: var(--success-soft); border-color: rgba(22,163,74,0.3); color: var(--success); font-weight: 600; }
+
+    /* التوست */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border-right: 4px solid var(--accent);
+      animation: toastIn 0.2s ease-out;
+    }
+    .toast.error { border-right-color: #ef4444; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* التذييل */
+    footer.site-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* تنسيق قائمة اختيار الألوان والإيموجي */
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.selected { border-color: var(--text); transform: scale(1.1); }
+
+    /* تنسيق الطباعة */
+    @media print {
+      body * { visibility: hidden !important; }
+      #viewerModal, #viewerModal * { visibility: visible !important; }
+      #viewerModal {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #viewerModal .modal {
+        max-height: none !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #viewerModal .modal-footer, #viewerModal .close-print-hide { display: none !important; }
+      .md-content, .code-box { color: #000 !important; background: #fff !important; }
+    }
+
+    /* تحسينات شاشات الموبايل الصغيرة */
+    @media (max-width: 520px) {
+      .brand-sub { display: none; }
+      .header-inner { padding: 10px 0; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .items-grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px 0 18px; }
+      .admin-bar-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط الأدمن النشط (يظهر فقط بعد تسجيل دخول الأدمن) -->
+  <div id="adminBar" class="admin-bar hidden" role="region" aria-label="شريط تحكم الأدمن">
+    <div class="container admin-bar-inner">
+      <div class="admin-badge">
+        <span>🛡️</span>
+        <span id="adminBarLabel">وضع الأدمن: Ahmed</span>
+      </div>
+      <div class="admin-actions">
+        <button class="admin-btn primary" onclick="openItemForm()">➕ نشر محتوى جديد</button>
+        <button class="admin-btn" onclick="openSubjectManager()">📚 إدارة المواد</button>
+        <button class="admin-btn" id="studentPreviewBtn" onclick="toggleStudentPreview()">👁️ معاينة كطالب</button>
+        <button class="admin-btn" onclick="openSettingsModal()">⚙️ الإعدادات والأمان</button>
+        <button class="admin-btn danger" onclick="adminSignOut()">🚪 خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط إعلاني اختياري -->
+  <div id="announcementBar" class="announcement-bar hidden">
+    <div class="container announcement-inner">
+      <span id="announcementText"></span>
+      <button class="btn btn-sm" style="background:transparent;border:none;" onclick="document.getElementById('announcementBar').classList.add('hidden')" aria-label="إغلاق الإعلان">✕</button>
+    </div>
+  </div>
+
+  <!-- الهيدر -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="resetFilters()" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <p class="brand-title" id="siteTitle">مكتبة أسيوط التكنولوجية</p>
+          <p class="brand-sub" id="siteSubtitle">كلية تكنولوجيا الصناعة والطاقة — قسم أجهزة كهربائية وإلكترونية</p>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button class="icon-btn" id="favFilterBtn" onclick="toggleFavoritesView()" title="المفضلة المحفوظة" aria-label="المفضلة">
+          ❤️
+          <span class="badge-count hidden" id="favCountBadge">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">🌙</button>
+        <button class="icon-btn quiet" id="adminLockBtn" onclick="openAdminPortal()" title="بوابة إدارة المكتبة" aria-label="بوابة إدارة المكتبة">🔒</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- الهيرو والبحث -->
+  <section class="hero">
+    <div class="container hero-card">
+      <div class="hero-pill">🎓 متاحة مجاناً لجميع الطلبة بدون تسجيل دخول</div>
+      <h1 id="heroTitle">مكتبة المواد والتلخيصات والامتحانات</h1>
+      <p id="heroDesc">تصفّح المواد الدراسية، اقرأ التلخيصات، افتح ملفات PDF وشاهد الفيديوهات التعليمية والأكواد مباشرة من داخل الموقع.</p>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="ابحث عن مادة، ملخص، امتحان، Op-Amp، Arduino، PDF..." oninput="handleSearch(this.value)" />
+        <button class="search-clear hidden" id="searchClearBtn" onclick="clearSearch()" aria-label="مسح البحث">✕</button>
+      </div>
+
+      <div class="stats-row">
+        <span>📚 <strong id="statSubjects">0</strong> مواد دراسية</span>
+        <span>📄 <strong id="statItems">0</strong> ملخص ومصدر</span>
+        <span>🎬 <strong id="statVideos">0</strong> فيديوهات</span>
+        <span>📝 <strong id="statExams">0</strong> امتحانات</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <div id="demoNotice" class="alert alert-info hidden">
+      ℹ️ يتم عرض محتوى تمهيدي للتصفح الآن. لإضافة ونشر مواد جديدة تظهر لكل الطلبة، يتم ربط إعدادات <strong>Firebase</strong> داخل ملف <code>index.html</code> ثم الدخول من أيقونة القفل.
+    </div>
+
+    <!-- قسم المواد الدراسية -->
+    <section id="subjectsSection">
+      <div class="section-head">
+        <h2 class="section-title">📚 المواد الدراسية</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm hidden" id="addSubjectInlineBtn" onclick="openSubjectForm()">➕ مادة جديدة</button>
+          <button class="btn btn-sm hidden" id="showAllSubjectsBtn" onclick="selectSubject(null)">عرض كل المواد</button>
+        </div>
+      </div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <!-- قسم الملفات والمحتوى -->
+    <section id="itemsSection">
+      <div class="breadcrumb hidden" id="breadcrumbBar"></div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="itemsSectionTitle">🗂️ أحدث المحتوى والملخصات</h2>
+        <button class="btn btn-primary btn-sm hidden" id="addItemInlineBtn" onclick="openItemForm()">➕ نشر في هذه المادة</button>
+      </div>
+
+      <div class="filter-bar" id="typeFilters" role="tablist" aria-label="تصفية حسب النوع">
+        <button class="chip active" data-type="all" onclick="setTypeFilter('all')">الكل</button>
+        <button class="chip" data-type="summary" onclick="setTypeFilter('summary')">📝 ملخصات</button>
+        <button class="chip" data-type="pdf" onclick="setTypeFilter('pdf')">📕 PDF / Drive</button>
+        <button class="chip" data-type="video" onclick="setTypeFilter('video')">🎬 فيديوهات</button>
+        <button class="chip" data-type="exam" onclick="setTypeFilter('exam')">📋 امتحانات</button>
+        <button class="chip" data-type="code" onclick="setTypeFilter('code')">💻 أكواد</button>
+        <button class="chip" data-type="image" onclick="setTypeFilter('image')">🖼️ صور ومخططات</button>
+      </div>
+
+      <div class="items-grid" id="itemsGrid"></div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">مكتبة أسيوط التكنولوجية</strong> — جامعة أسيوط الجديدة التكنولوجية
+        <div style="font-size:0.78rem;margin-top:2px;">مخصصة لمساعدة طلاب قسم أجهزة كهربائية وإلكترونية • جميع الحقوق لأصحاب المحتوى التعليمي</div>
+      </div>
+      <div class="footer-links">
+        <a id="footerContactLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden">💬 جروب الدفعة</a>
+        <button class="btn btn-sm" onclick="openAdminPortal()">🔐 دخول الأدمن للنشر</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ نافذة عارض المحتوى الذكي ═══════════ -->
+  <div id="viewerModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'viewerModal')">
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="viewerTitle">عرض المحتوى</h3>
+        <button class="btn btn-sm close-print-hide" onclick="closeModal('viewerModal')">✕ إغلاق</button>
+      </div>
+      <div class="modal-body" id="viewerBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-fav" id="viewerFavBtn" onclick="toggleViewerFavorite()">❤️ حفظ بالمفضلة</button>
+        <button class="btn btn-sm" id="viewerPrintBtn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <a class="btn btn-primary btn-sm hidden" id="viewerExternalBtn" href="#" target="_blank" rel="noopener noreferrer">↗️ فتح الرابط الخارجي</a>
+        <button class="btn btn-sm" onclick="closeModal('viewerModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ نافذة بوابة الأدمن (تأسيس / تسجيل دخول) ═══════════ -->
+  <div id="adminAuthModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'adminAuthModal')">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="adminAuthTitle">🔐 بوابة إدارة المكتبة</h3>
+        <button class="btn btn-sm" onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <div class="modal-body" id="adminAuthBody"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ نافذة إضافة / تعديل محتوى ═══════════ -->
+  <div id="itemFormModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'itemFormModal')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="itemFormTitle">➕ نشر محتوى جديد</h3>
+        <button class="btn btn-sm" onclick="closeModal('itemFormModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="itemForm" onsubmit="saveItem(event)">
+          <input type="hidden" id="editItemId" />
+          <div class="form-group">
+            <label class="form-label" for="itemTitleInput">عنوان المحتوى *</label>
+            <input id="itemTitleInput" class="form-control" required placeholder="مثال: ملخص الفصل الأول — مكبر العمليات 741" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="itemSubjectInput">المادة الدراسية *</label>
+              <select id="itemSubjectInput" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="itemTypeInput">نوع المحتوى *</label>
+              <select id="itemTypeInput" class="form-control" onchange="updateItemFormFields()">
+                <option value="summary">📝 ملخص مكتوب</option>
+                <option value="pdf">📕 ملف PDF أو Google Drive</option>
+                <option value="video">🎬 فيديو (YouTube / Drive / MP4)</option>
+                <option value="exam">📋 امتحان أو مراجعة</option>
+                <option value="code">💻 كود برمجي (Arduino / C++ ...)</option>
+                <option value="image">🖼️ صورة أو مخطط دائرة</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="itemTagInput">وسم / فصل دراسي (اختياري)</label>
+              <input id="itemTagInput" class="form-control" placeholder="مثال: ترم أول / ميدتيرم / معمل 1" />
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;padding-bottom:10px;">
+                <input type="checkbox" id="itemPinnedInput" style="width:18px;height:18px;" />
+                <span>📌 تثبيت في الأعلى</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="itemDescInput">وصف مختصر يظهر للطلبة *</label>
+            <input id="itemDescInput" class="form-control" required placeholder="ملخص شامل للقوانين والأمثلة المحلولة..." />
+          </div>
+          <div class="form-group hidden" id="itemUrlGroup">
+            <label class="form-label" for="itemUrlInput" id="itemUrlLabel">الرابط (YouTube / Google Drive / رابط مباشر)</label>
+            <input id="itemUrlInput" class="form-control" dir="ltr" placeholder="https://..." />
+            <span class="form-hint" id="itemUrlHint">روابط Google Drive تتحول تلقائياً للمعاينة داخل الموقع (تأكد إن المشاركة مضبوطة: أي شخص لديه الرابط).</span>
+          </div>
+          <div class="form-group" id="itemContentGroup">
+            <label class="form-label" for="itemContentInput" id="itemContentLabel">محتوى الملخص (يدعم العناوين # والخط العريض ** والقوائم)</label>
+            <textarea id="itemContentInput" class="form-control" style="min-height:170px;" placeholder="# عنوان رئيسي&#10;اكتب الملخص أو الشرح هنا..."></textarea>
+          </div>
+          <div class="form-group hidden" id="itemCodeLangGroup">
+            <label class="form-label" for="itemCodeLangInput">لغة الكود</label>
+            <input id="itemCodeLangInput" class="form-control" dir="ltr" value="arduino" placeholder="arduino, cpp, python, html..." />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('itemFormModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="document.getElementById('itemForm').requestSubmit()" id="saveItemBtn">💾 حفظ ونشر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ نافذة إدارة المواد ═══════════ -->
+  <div id="subjectManagerModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'subjectManagerModal')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title">📚 إدارة المواد الدراسية</h3>
+        <button class="btn btn-sm" onclick="closeModal('subjectManagerModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openSubjectForm()">➕ إضافة مادة جديدة</button>
+          <button class="btn btn-sm" id="seedDataBtn" onclick="seedStarterData()">🌱 استيراد المواد التجريبية لـ Firebase</button>
+        </div>
+        <div id="subjectManagerList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('subjectManagerModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ نافذة إضافة / تعديل مادة ═══════════ -->
+  <div id="subjectFormModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'subjectFormModal')">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subjectFormTitle">➕ إضافة مادة جديدة</h3>
+        <button class="btn btn-sm" onclick="closeModal('subjectFormModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="subjectForm" onsubmit="saveSubject(event)">
+          <input type="hidden" id="editSubjectId" />
+          <div class="form-group">
+            <label class="form-label" for="subNameInput">اسم المادة *</label>
+            <input id="subNameInput" class="form-control" required placeholder="مثال: الدوائر الإلكترونية والمكبرات" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subMetaInput">السنة / الترم / الكود</label>
+            <input id="subMetaInput" class="form-control" placeholder="مثال: الفرقة الثانية • ترم أول" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subDescInput">وصف مختصر</label>
+            <input id="subDescInput" class="form-control" placeholder="تلخيصات وتجارب المعمل والامتحانات" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subIconInput">أيقونة (إيموجي)</label>
+              <input id="subIconInput" class="form-control" value="📘" style="text-align:center;font-size:1.3rem;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subOrderInput">ترتيب العرض</label>
+              <input id="subOrderInput" class="form-control" type="number" value="1" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">لون المادة</label>
+            <div class="color-swatches" id="colorSwatches"></div>
+            <input type="hidden" id="subColorInput" value="#0f4c81" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('subjectFormModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="document.getElementById('subjectForm').requestSubmit()">💾 حفظ المادة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ نافذة الإعدادات والأمان ═══════════ -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'settingsModal')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ الإعدادات والأمان وحساب الأدمن</h3>
+        <button class="btn btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabSiteBtn" onclick="switchSettingsTab('site')">🎨 إعدادات الموقع</button>
+          <button class="tab-btn" id="tabSecBtn" onclick="switchSettingsTab('security')">🛡️ الأمان وحساب الأدمن</button>
+        </div>
+
+        <div id="settingsSiteTab">
+          <form id="siteSettingsForm" onsubmit="saveSiteSettings(event)">
+            <div class="form-group">
+              <label class="form-label" for="cfgTitle">اسم المكتبة / الموقع</label>
+              <input id="cfgTitle" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgSubtitle">الوصف الفرعي بالهيدر</label>
+              <input id="cfgSubtitle" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgHeroTitle">عنوان الصفحة الرئيسية</label>
+              <input id="cfgHeroTitle" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgHeroDesc">وصف الصفحة الرئيسية</label>
+              <textarea id="cfgHeroDesc" class="form-control" style="min-height:70px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgAnnouncement">شريط إعلان أعلى الموقع (اتركه فارغاً لإخفائه)</label>
+              <input id="cfgAnnouncement" class="form-control" placeholder="مثال: تم رفع مراجعة الميدتيرم لمادة الدوائر!" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgContact">رابط جروب الواتساب أو التليجرام للطلبة (اختياري)</label>
+              <input id="cfgContact" class="form-control" dir="ltr" placeholder="https://t.me/... أو https://chat.whatsapp.com/..." />
+            </div>
+            <button type="submit" class="btn btn-primary">💾 حفظ إعدادات الموقع</button>
+          </form>
+        </div>
+
+        <div id="settingsSecurityTab" class="hidden">
+          <div class="alert alert-info">
+            <div><strong>اسم المستخدم الحالي:</strong> <span id="secUsername">Ahmed</span></div>
+            <div style="margin-top:4px;word-break:break-all;">
+              <strong>معرّف حساب الأدمن (adminUid):</strong>
+              <code id="secAdminUid" dir="ltr">—</code>
+              <button class="btn btn-sm" style="margin-right:6px;" onclick="copyText(document.getElementById('secAdminUid').textContent, 'تم نسخ معرّف الأدمن')">نسخ</button>
+            </div>
+          </div>
+
+          <h4 style="margin:14px 0 8px;">🔑 تغيير كلمة مرور الأدمن</h4>
+          <form id="changePwForm" onsubmit="handleChangePassword(event)">
+            <div class="form-group">
+              <label class="form-label" for="oldPwInput">كلمة المرور الحالية</label>
+              <div class="password-wrap">
+                <input id="oldPwInput" type="password" class="form-control" required autocomplete="current-password" />
+                <button type="button" class="pw-toggle" onclick="togglePwVisibility('oldPwInput', this)">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPwInput">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+              <div class="password-wrap">
+                <input id="newPwInput" type="password" class="form-control" required minlength="8" oninput="updateStrengthBar(this.value, 'changePwStrength')" autocomplete="new-password" />
+                <button type="button" class="pw-toggle" onclick="togglePwVisibility('newPwInput', this)">👁️</button>
+              </div>
+              <div class="pw-strength"><div class="pw-strength-bar" id="changePwStrength"></div></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmNewPwInput">تأكيد كلمة المرور الجديدة</label>
+              <input id="confirmNewPwInput" type="password" class="form-control" required minlength="8" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+          </form>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+          <h4 style="margin:0 0 6px;">🛡️ قواعد أمان Firestore الجاهزة (انقلها لمشروعك في Firebase)</h4>
+          <p style="font-size:0.84rem;color:var(--text-soft);margin:0 0 8px;">
+            افتح <strong>Firebase Console ← Firestore Database ← Rules</strong>، امسح قواعد Test mode المؤقتة، الصق القواعد التالية واضغط <strong>Publish</strong> لحماية موقعك نهائياً:
+          </p>
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>firestore.rules</span>
+              <button class="admin-btn" style="padding:3px 9px;font-size:0.74rem;" onclick="copyFirestoreRules()">📋 نسخ القواعد</button>
+            </div>
+            <pre id="firestoreRulesCode"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('settingsModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الإشعارات السريعة -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script type="module">
+    /* ════════════════════════════════════════════════════════════════════
+       🔧 إعدادات الربط مع Firebase — استبدل القيم التالية بقيم مشروعك
+       من: Firebase Console → Project settings → Your apps → Web (</>)
+       (لا تضع كلمة المرور أبداً داخل هذا الملف!)
+       ════════════════════════════════════════════════════════════════════ */
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const DEFAULT_ADMIN_USERNAME = "Ahmed";
+    const COLOR_PRESETS = ["#0f4c81", "#0d9488", "#7c3aed", "#d97706", "#dc2626", "#16a34a", "#0284c7", "#be185d"];
+    const TYPE_META = {
+      summary: { label: "ملخص", icon: "📝", cls: "type-summary" },
+      pdf:     { label: "PDF / Drive", icon: "📕", cls: "type-pdf" },
+      video:   { label: "فيديو", icon: "🎬", cls: "type-video" },
+      exam:    { label: "امتحان", icon: "📋", cls: "type-exam" },
+      code:    { label: "كود", icon: "💻", cls: "type-code" },
+      image:   { label: "صورة", icon: "🖼️", cls: "type-image" }
+    };
+
+    /* ═══════════ المحتوى التمهيدي للعرض الفوري للطلبة ═══════════ */
+    const STARTER_SUBJECTS = [
+      {
+        id: "sub-opamp",
+        name: "الدوائر الإلكترونية والمكبرات",
+        meta: "الفرقة الثانية • أجهزة كهربائية وإلكترونية",
+        desc: "ملخصات مكبر العمليات (741 Op-Amp)، دوائر المقارن، ومكبر الوحدة (Unity-Gain Buffer).",
+        icon: "🔌",
+        color: "#0f4c81",
+        order: 1
+      },
+      {
+        id: "sub-arduino",
+        name: "المتحكمات الدقيقة والروبوتات",
+        meta: "الفرقة الثانية • Arduino & Sensors",
+        desc: "أكواد Arduino العملية، حساسات الموجات فوق الصوتية HC-SR04، ودرايفر المواتير L298N.",
+        icon: "🤖",
+        color: "#0d9488",
+        order: 2
+      },
+      {
+        id: "sub-measure",
+        name: "الأجهزة والقياسات الكهربائية",
+        meta: "الفرقة الثانية • معمل ومراجعات",
+        desc: "طرق القياس، الأخطاء النسبية، الأوسيلوسكوب، وتحويل إشارات التيار والجهد.",
+        icon: "📏",
+        color: "#7c3aed",
+        order: 3
+      },
+      {
+        id: "sub-power",
+        name: "إلكترونيات القوى والتحكم",
+        meta: "الفرقة الثانية • Power Electronics",
+        desc: "الموحدات المحكومة، الثايرستور، تحسين معامل القدرة، وأساسيات دوائر الحماية.",
+        icon: "⚡",
+        color: "#d97706",
+        order: 4
+      },
+      {
+        id: "sub-exams",
+        name: "بنك الامتحانات والمراجعات",
+        meta: "ميدتيرم وفاينال وتقارير معامل",
+        desc: "نماذج امتحانات السنوات السابقة وخطوات استخدام المكتبة ورفع الملفات للأدمن.",
+        icon: "📋",
+        color: "#dc2626",
+        order: 5
+      }
+    ];
+
+    const STARTER_ITEMS = [
+      {
+        id: "item-opamp-sum",
+        subjectId: "sub-opamp",
+        title: "ملخص مكبر العمليات 741 (Op-Amp) — المقارن ومكبر الوحدة",
+        type: "summary",
+        tag: "معمل 1 • مثال تمهيدي",
+        desc: "شرح مبسط لخواص مكبر العمليات المثالي، دائرة Zero-Crossing Detector، ودائرة Unity-Gain Buffer.",
+        pinned: true,
+        url: "",
+        createdAt: 1735000005000,
+        content: `# مكبر العمليات IC 741 (Operational Amplifier)
+
+مكبر العمليات هو دائرة متكاملة ذات كسب جهد مفتوح مرتفع جداً ومقاومة دخل عالية ومقاومة خرج منخفضة.
+
+## 1. دائرة المقارن (Zero-Crossing Detector)
+* يتم إدخال إشارة جيبية \`Vin\` على الطرف غير العاكس (**Pin 3**).
+* يتم توصيل الطرف العاكس (**Pin 2**) بالأرضي (**GND**).
+* عندما تكون \`Vin > 0\` يتحول الخرج إلى حالة التشبع الموجب (\`+Vsat\` تقريباً **+12V**).
+* عندما تكون \`Vin < 0\` يتحول الخرج إلى حالة التشبع السالب (\`-Vsat\` تقريباً **-12V**).
+* النتيجة: تتحول الموجة الجيبية إلى **موجة مربعة** بنفس التردد (مثلاً 50Hz ← الزمن الدوري \`T = 20ms\`).
+
+## 2. دائرة مكبر الوحدة (Unity-Gain Buffer)
+* يُوصّل الخرج (**Pin 6**) مباشرة بالطرف العاكس (**Pin 2**) كتغذية عكسية سالبة 100%.
+* يكون جهد الخرج مساوياً تماماً لجهد الدخل: \`Vout = Vin\` (كسب الجهد = 1).
+* **الوظيفة الأساسية:** مطابقة المعاوقات (**Impedance Matching**) لمنع تحميل مصدر الإشارة الضعيف.
+
+| الطرف في 741 | الوظيفة |
+| --- | --- |
+| Pin 2 | المدخل العاكس (-) |
+| Pin 3 | المدخل غير العاكس (+) |
+| Pin 4 | التغذية السالبة (-V) |
+| Pin 6 | الخرج (Output) |
+| Pin 7 | التغذية الموجبة (+V) |
+
+> **تذكير للأدمن:** هذا ملخص تمهيدي يمكنك تعديله أو حذفه أو إضافة روابط PDF وفيديوهات حقيقية من لوحة الأدمن.`
+      },
+      {
+        id: "item-arduino-code",
+        subjectId: "sub-arduino",
+        title: "كود روبوت تجنب العوائق (Arduino + HC-SR04 + L298N + Servo)",
+        type: "code",
+        tag: "Arduino • مع التنبيهات المهمة",
+        desc: "كود منظم مع معالجة مهلة pulseIn وإعادة ضبط Trigger وتفادي تعارض PWM في Servo.h.",
+        pinned: true,
+        url: "",
+        codeLang: "arduino",
+        createdAt: 1735000004000,
+        content: `#include <Servo.h>
+
+// ─── تعريف أطراف حساس المسافة HC-SR04 ───
+const int TRIG_PIN = 12;
+const int ECHO_PIN = 13;
+
+// ─── تعريف أطراف درايفر المواتير L298N ───
+// ملاحظة: مكتبة Servo.h تعطل PWM على Pin 9 و Pin 10 في Arduino Uno
+// لذا نستخدم أطراف PWM بديلة مثل 5 و 6 للسرعة ENA/ENB
+const int ENA = 5;
+const int IN1 = 4;
+const int IN2 = 7;
+const int ENB = 6;
+const int IN3 = 8;
+const int IN4 = 2;
+
+const int SERVO_PIN = 11;
+const int SAFE_DISTANCE = 25; // سم
+
+Servo scanServo;
+
+long readDistanceCm() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // إضافة timeout (30000us ≈ 5m) لمنع تعليق الكود لو مفيش صدى راجع
+  unsigned long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+  if (duration == 0) return 999; // مسافة بعيدة آمنة
+  return (duration * 0.0343) / 2;
+}
+
+void setSpeed(int s) {
+  analogWrite(ENA, s);
+  analogWrite(ENB, s);
+}
+
+void moveForward()  { digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);  }
+void moveBackward() { digitalWrite(IN1, LOW);  digitalWrite(IN2, HIGH); digitalWrite(IN3, LOW);  digitalWrite(IN4, HIGH); }
+void turnLeft()     { digitalWrite(IN1, LOW);  digitalWrite(IN2, HIGH); digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);  }
+void turnRight()    { digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);  digitalWrite(IN3, LOW);  digitalWrite(IN4, HIGH); }
+void stopMotors()   { digitalWrite(IN1, LOW);  digitalWrite(IN2, LOW);  digitalWrite(IN3, LOW);  digitalWrite(IN4, LOW);  }
+
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(ENA, OUTPUT); pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+  scanServo.attach(SERVO_PIN);
+  scanServo.write(90); // للأمام
+  setSpeed(170);
+  delay(400);
+}
+
+void loop() {
+  long frontDist = readDistanceCm();
+  if (frontDist > SAFE_DISTANCE) {
+    moveForward();
+    return;
+  }
+
+  stopMotors();
+  delay(150);
+  moveBackward();
+  delay(250);
+  stopMotors();
+
+  // فحص اليمين واليسار
+  scanServo.write(20);
+  delay(350);
+  long rightDist = readDistanceCm();
+
+  scanServo.write(160);
+  delay(450);
+  long leftDist = readDistanceCm();
+
+  scanServo.write(90);
+  delay(250);
+
+  if (rightDist >= leftDist) {
+    turnRight();
+  } else {
+    turnLeft();
+  }
+  delay(380);
+  stopMotors();
+}`
+      },
+      {
+        id: "item-measure-sum",
+        subjectId: "sub-measure",
+        title: "ملخص سريع: أنواع الأخطاء في القياسات الكهربائية وحساب النسبة المئوية",
+        type: "summary",
+        tag: "محاضرة 1 • مثال تمهيدي",
+        desc: "الفرق بين الخطأ المطلق، النسبي، والمئوي مع القوانين الأساسية للامتحانات.",
+        pinned: false,
+        url: "",
+        createdAt: 1735000003000,
+        content: `# أخطاء القياس الكهربائية
+
+* **الخطأ المطلق (Absolute Error):** الفرق بين القيمة المقاسة والقيمة الحقيقية: \`e = |Xm - Xt|\`
+* **الخطأ النسبي (Relative Error):** \`Er = e / Xt\`
+* **النسبة المئوية للخطأ:** \`%Error = (|Xm - Xt| / Xt) × 100\`
+* **الدقة (Accuracy):** مدى قرب القراءة من القيمة الحقيقية.
+* **الضبط / التكرارية (Precision):** مدى تقارب القراءات المتكررة من بعضها البعض.
+
+> **نصيحة امتحان:** انتبه لو المسألة أعطت خطأ كنسبة من أقصى تدريج (Full Scale) — احسب القيمة المطلقة للخطأ أولاً ثم اقسم على القراءة الفعلية!`
+      },
+      {
+        id: "item-power-sum",
+        subjectId: "sub-power",
+        title: "قوانين القدرة وتحسين معامل القدرة (Power Factor Correction)",
+        type: "summary",
+        tag: "ملخص قوانين",
+        desc: "ملخص مثلث القدرة (P, Q, S) وحساب سعة المكثف المطلوب لرفع معامل القدرة.",
+        pinned: false,
+        url: "",
+        createdAt: 1735000002000,
+        content: `# مثلث القدرة وتحسين معامل القدرة
+
+* **القدرة الفعالة:** \`P = V × I × cos(φ)\` وتُقاس بالوات (**W**).
+* **القدرة غير الفعالة:** \`Q = V × I × sin(φ)\` وتُقاس بالفار (**VAR**).
+* **القدرة الظاهرية:** \`S = V × I = √(P² + Q²)\` وتُقاس بالفولت أمبير (**VA**).
+* **معامل القدرة:** \`PF = cos(φ) = P / S\`.
+
+## حساب القدرة غير الفعالة للمكثف المطلوب
+\`Qc = P × (tan(φ1) - tan(φ2))\`
+
+* ثم حساب قيمة المكثف على تردد \`f\` وجهد \`V\`: \`C = Qc / (2πf × V²)\`.`
+      },
+      {
+        id: "item-guide",
+        subjectId: "sub-exams",
+        title: "دليل الأدمن: إزاي تضيف ملفات PDF من Google Drive وفيديوهات YouTube؟",
+        type: "summary",
+        tag: "دليل الاستخدام",
+        desc: "طريقة ضبط روابط Google Drive وYouTube بحيث تفتح مباشرة داخل الموقع للطلبة.",
+        pinned: false,
+        url: "",
+        createdAt: 1735000001000,
+        content: `# دليل رفع الملفات والفيديوهات داخل المكتبة
+
+## 1. ملفات PDF من Google Drive
+1. ارفع ملف الـ PDF على حسابك في **Google Drive**.
+2. اضغط على الثلاث نقاط جنب الملف ← **مشاركة (Share)** ← **الوصول العام (General access)**.
+3. غيّرها إلى **أي شخص لديه الرابط (Anyone with the link)** — صلاحية **عارض (Viewer)**.
+4. انسخ الرابط وحطه في خانة الرابط عند نشر محتوى من نوع **PDF / Drive**؛ الموقع هيحوله تلقائياً لعارض مدمج داخل الصفحة.
+
+## 2. الفيديوهات التعليمية
+* الصق رابط **YouTube** عادي (أو رابط فيديو **Google Drive** عام، أو رابط \`.mp4\` مباشر).
+* الموقع بيحوّل الرابط تلقائياً لمشغل فيديو متجاوب داخل الصفحة.
+
+## 3. الامتحانات والملخصات
+* تقدر تكتب الملخص مباشرة كـ نص منسق، أو تختار نوع **امتحان** وتضيف رابط PDF أو صورة أو أسئلة مكتوبة مع زر **طباعة / حفظ PDF** للطلبة!`
+      }
+    ];
+
+    /* ═══════════ الحالة العامة للتطبيق ═══════════ */
+    const state = {
+      firebaseReady: false,
+      app: null,
+      auth: null,
+      db: null,
+      fb: null,
+      isAdmin: false,
+      adminUser: null,
+      adminUid: null,
+      adminUsername: DEFAULT_ADMIN_USERNAME,
+      studentPreview: false,
+      subjects: [...STARTER_SUBJECTS],
+      items: [...STARTER_ITEMS],
+      siteSettings: {
+        title: "مكتبة أسيوط التكنولوجية",
+        subtitle: "كلية تكنولوجيا الصناعة والطاقة — قسم أجهزة كهربائية وإلكترونية",
+        heroTitle: "مكتبة المواد والتلخيصات والامتحانات",
+        heroDesc: "تصفّح المواد الدراسية، اقرأ التلخيصات، افتح ملفات PDF وشاهد الفيديوهات التعليمية والأكواد مباشرة من داخل الموقع.",
+        announcement: "",
+        contactUrl: ""
+      },
+      selectedSubjectId: null,
+      selectedType: "all",
+      searchQuery: "",
+      showFavoritesOnly: false,
+      favorites: loadFavorites(),
+      currentViewerItemId: null
+    };
+
+    /* ═══════════ أدوات مساعدة آمنة ═══════════ */
+    function isFirebaseConfigured() {
+      return (
+        firebaseConfig &&
+        firebaseConfig.apiKey &&
+        firebaseConfig.projectId &&
+        !String(firebaseConfig.apiKey).startsWith("YOUR_") &&
+        !String(firebaseConfig.projectId).startsWith("YOUR_")
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const raw = String(url ?? "").trim();
+      if (!raw) return "";
+      try {
+        const parsed = new URL(raw);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function toInternalEmail(username) {
+      const clean = String(username || "").trim();
+      if (clean.includes("@")) return clean.toLowerCase();
+      const slug = clean.toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      if (!slug) return "";
+      return `${slug}@admin.assiut-library.local`;
+    }
+
+    function getRateLimitInfo() {
+      try {
+        const data = JSON.parse(localStorage.getItem("atl_login_limit") || "{}");
+        return { attempts: Number(data.attempts || 0), lockUntil: Number(data.lockUntil || 0) };
+      } catch {
+        return { attempts: 0, lockUntil: 0 };
+      }
+    }
+    function setRateLimitInfo(attempts, lockUntil) {
+      localStorage.setItem("atl_login_limit", JSON.stringify({ attempts, lockUntil }));
+    }
+
+    function loadFavorites() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("atl_favorites") || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+    function saveFavorites() {
+      localStorage.setItem("atl_favorites", JSON.stringify([...state.favorites]));
+      updateFavBadge();
+    }
+
+    function showToast(msg, isError = false) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.2s";
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function copyText(text, okMsg = "تم النسخ بنجاح") {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); }
+      catch { showToast("تعذّر النسخ التلقائي — انسخ يدوياً", true); }
+      ta.remove();
+    }
+
+    function formatDate(ts) {
+      if (!ts) return "";
+      const d = typeof ts?.toMillis === "function" ? new Date(ts.toMillis()) : new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function canEditNow() {
+      return state.isAdmin && !state.studentPreview;
+    }
+
+    /* ═══════════ تحويل الروابط (YouTube / Google Drive / MP4) ═══════════ */
+    function extractDriveFileId(url) {
+      const u = String(url || "");
+      let m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      m = u.match(/drive\.google\.com\/open\?.*?id=([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      m = u.match(/drive\.google\.com\/uc\?.*?id=([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      return null;
+    }
+
+    function extractYouTubeId(url) {
+      const u = String(url || "");
+      let m = u.match(/(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function renderEmbeddedMedia(type, rawUrl) {
+      const url = safeUrl(rawUrl);
+      if (!url) return "";
+
+      if (type === "video") {
+        const yt = extractYouTubeId(url);
+        if (yt) {
+          return `<div class="embed-frame-wrap ratio-16-9"><iframe src="https://www.youtube.com/embed/${yt}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy" title="فيديو تعليمي"></iframe></div>`;
+        }
+        const driveId = extractDriveFileId(url);
+        if (driveId) {
+          return `<div class="embed-frame-wrap ratio-16-9"><iframe src="https://drive.google.com/file/d/${driveId}/preview" allowfullscreen allow="autoplay" loading="lazy" title="فيديو من Drive"></iframe></div>`;
+        }
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+          return `<div class="embed-frame-wrap ratio-16-9"><video src="${escapeHtml(url)}" controls preload="metadata"></video></div>`;
+        }
+        return `<div class="alert alert-info">تم إرفاق رابط فيديو خارجي — اضغط زر <strong>فتح الرابط الخارجي</strong> بالأسفل للمشاهدة.</div>`;
+      }
+
+      if (type === "pdf" || type === "exam") {
+        const driveId = extractDriveFileId(url);
+        if (driveId) {
+          return `<div class="embed-frame-wrap pdf-view"><iframe src="https://drive.google.com/file/d/${driveId}/preview" loading="lazy" title="عارض PDF"></iframe></div>`;
+        }
+        return `<div class="embed-frame-wrap pdf-view"><iframe src="${escapeHtml(url)}" loading="lazy" title="عارض PDF"></iframe></div>`;
+      }
+
+      if (type === "image") {
+        const driveId = extractDriveFileId(url);
+        const imgSrc = driveId ? `https://drive.google.com/uc?export=view&id=${driveId}` : url;
+        return `<img class="viewer-img" src="${escapeHtml(imgSrc)}" alt="صورة تعليمية" loading="lazy" />`;
+      }
+
+      return "";
+    }
+
+    /* ═══════════ محوّل Markdown آمن ومبسّط للملخصات ═══════════ */
+    function renderMarkdown(mdText) {
+      const raw = String(mdText || "");
+      if (!raw.trim()) return "";
+
+      // حفظ كتل الكود مؤقتاً
+      const codeBlocks = [];
+      let text = raw.replace(/```([\w+-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const id = `@@CODE_${codeBlocks.length}@@`;
+        codeBlocks.push({ lang: lang || "code", code });
+        return id;
+      });
+
+      const lines = text.split(/\r?\n/);
+      let out = [];
+      let inUl = false, inOl = false, inTable = false, tableRows = [];
+
+      const closeLists = () => {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      };
+      const flushTable = () => {
+        if (!inTable) return;
+        let html = "<table>";
+        tableRows.forEach((cells, idx) => {
+          if (idx === 1 && cells.every(c => /^:?-{2,}:?$/.test(c.trim()))) return;
+          const tag = idx === 0 ? "th" : "td";
+          html += "<tr>" + cells.map(c => `<${tag}>${inlineMd(c.trim())}</${tag}>`).join("") + "</tr>";
+        });
+        html += "</table>";
+        out.push(html);
+        inTable = false;
+        tableRows = [];
+      };
+
+      const inlineMd = (s) => {
+        let e = escapeHtml(s);
+        e = e.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
+        e = e.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        e = e.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        e = e.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return e;
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (/^@@CODE_\d+@@$/.test(trimmed)) {
+          closeLists(); flushTable();
+          out.push(trimmed);
+          continue;
+        }
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          closeLists();
+          inTable = true;
+          tableRows.push(trimmed.slice(1, -1).split("|"));
+          continue;
+        } else {
+          flushTable();
+        }
+        if (!trimmed) { closeLists(); continue; }
+        if (trimmed.startsWith("### ")) { closeLists(); out.push(`<h3>${inlineMd(trimmed.slice(4))}</h3>`); continue; }
+        if (trimmed.startsWith("## ")) { closeLists(); out.push(`<h2>${inlineMd(trimmed.slice(3))}</h2>`); continue; }
+        if (trimmed.startsWith("# ")) { closeLists(); out.push(`<h1>${inlineMd(trimmed.slice(2))}</h1>`); continue; }
+        if (trimmed.startsWith("> ")) { closeLists(); out.push(`<blockquote>${inlineMd(trimmed.slice(2))}</blockquote>`); continue; }
+        if (/^[-*•]\s+/.test(trimmed)) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${inlineMd(trimmed.replace(/^[-*•]\s+/, ""))}</li>`);
+          continue;
+        }
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push(`<li>${inlineMd(trimmed.replace(/^\d+\.\s+/, ""))}</li>`);
+          continue;
+        }
+        closeLists();
+        out.push(`<p>${inlineMd(trimmed)}</p>`);
+      }
+      closeLists(); flushTable();
+
+      let result = out.join("\n");
+      codeBlocks.forEach((b, i) => {
+        const box = `
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>${escapeHtml(b.lang)}</span>
+              <button type="button" class="admin-btn copy-code-btn" data-code="${escapeHtml(b.code)}" style="padding:3px 9px;font-size:0.74rem;">📋 نسخ</button>
+            </div>
+            <pre><code>${escapeHtml(b.code)}</code></pre>
+          </div>`;
+        result = result.replace(`@@CODE_${i}@@`, box);
+      });
+      return result;
+    }
+
+    /* ═══════════ تهيئة Firebase عند توفر الإعدادات ═══════════ */
+    async function initFirebase() {
+      if (!isFirebaseConfigured()) {
+        document.getElementById("demoNotice").classList.remove("hidden");
+        renderAll();
+        return;
+      }
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        state.app = appMod.initializeApp(firebaseConfig);
+        state.auth = authMod.getAuth(state.app);
+        state.db = fsMod.getFirestore(state.app);
+        state.fb = { ...authMod, ...fsMod };
+        state.firebaseReady = true;
+
+        // تحميل البيانات العامة للطلبة فوراً بدون فحص adminOwner
+        await loadPublicData();
+
+        // متابعة جلسة الأدمن إن كان مسجلاً بالفعل
+        state.fb.onAuthStateChanged(state.auth, async (user) => {
+          if (!user) {
+            setAdminState(false, null);
+            return;
+          }
+          try {
+            const ownerSnap = await state.fb.getDoc(state.fb.doc(state.db, "config", "adminOwner"));
+            if (ownerSnap.exists() && ownerSnap.data().adminUid === user.uid) {
+              let uname = DEFAULT_ADMIN_USERNAME;
+              try {
+                const prof = await state.fb.getDoc(state.fb.doc(state.db, "config", "adminProfile"));
+                if (prof.exists() && prof.data().username) uname = prof.data().username;
+              } catch {}
+              state.adminUsername = uname;
+              setAdminState(true, user);
+            } else {
+              await state.fb.signOut(state.auth);
+              setAdminState(false, null);
+            }
+          } catch (err) {
+            console.warn("Admin check note:", err);
+            setAdminState(false, null);
+          }
+        });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        document.getElementById("demoNotice").classList.remove("hidden");
+        renderAll();
+      }
+    }
+
+    async function loadPublicData() {
+      if (!state.firebaseReady) return;
+      const { collection, getDocs, doc, getDoc } = state.fb;
+      try {
+        const [subSnap, itemSnap, setSnap] = await Promise.all([
+          getDocs(collection(state.db, "subjects")),
+          getDocs(collection(state.db, "items")),
+          getDoc(doc(state.db, "config", "siteSettings")).catch(() => null)
+        ]);
+
+        if (!subSnap.empty || !itemSnap.empty) {
+          state.subjects = subSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+          state.items = itemSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => {
+              if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+              const ta = typeof a.createdAt?.toMillis === "function" ? a.createdAt.toMillis() : Number(a.createdAt || 0);
+              const tb = typeof b.createdAt?.toMillis === "function" ? b.createdAt.toMillis() : Number(b.createdAt || 0);
+              return tb - ta;
+            });
+        } else {
+          state.subjects = [...STARTER_SUBJECTS];
+          state.items = [...STARTER_ITEMS];
+        }
+
+        if (setSnap && setSnap.exists()) {
+          state.siteSettings = { ...state.siteSettings, ...setSnap.data() };
+        }
+      } catch (err) {
+        console.warn("Could not read Firestore public data:", err);
+        showToast("تعذر تحميل بعض البيانات من Firebase — تحقق من اتصال الإنترنت أو قواعد القراءة", true);
+      }
+      renderAll();
+    }
+
+    function setAdminState(isAdmin, user) {
+      state.isAdmin = isAdmin;
+      state.adminUser = user;
+      state.adminUid = user ? user.uid : null;
+      if (!isAdmin) state.studentPreview = false;
+
+      document.body.classList.toggle("has-admin-bar", isAdmin);
+      document.getElementById("adminBar").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminBarLabel").textContent = isAdmin ? `وضع الأدمن: ${state.adminUsername}` : "";
+      document.getElementById("studentPreviewBtn").textContent = state.studentPreview ? "🛠️ العودة للتحكم" : "👁️ معاينة كطالب";
+      renderAll();
+    }
+
+    /* ═══════════ رسم الواجهة ═══════════ */
+    function renderAll() {
+      applySiteSettings();
+      renderStats();
+      renderSubjects();
+      renderItems();
+      updateFavBadge();
+
+      const editable = canEditNow();
+      document.getElementById("addSubjectInlineBtn").classList.toggle("hidden", !editable);
+      document.getElementById("addItemInlineBtn").classList.toggle("hidden", !editable);
+      document.getElementById("showAllSubjectsBtn").classList.toggle("hidden", !state.selectedSubjectId);
+    }
+
+    function applySiteSettings() {
+      const s = state.siteSettings;
+      document.getElementById("siteTitle").textContent = s.title;
+      document.getElementById("siteSubtitle").textContent = s.subtitle;
+      document.getElementById("heroTitle").textContent = s.heroTitle;
+      document.getElementById("heroDesc").textContent = s.heroDesc;
+      document.getElementById("footerBrand").textContent = s.title;
+      document.title = s.title;
+
+      const annBar = document.getElementById("announcementBar");
+      if (s.announcement && s.announcement.trim()) {
+        document.getElementById("announcementText").textContent = "📢 " + s.announcement;
+        annBar.classList.remove("hidden");
+      } else {
+        annBar.classList.add("hidden");
+      }
+
+      const contactBtn = document.getElementById("footerContactLink");
+      const safeContact = safeUrl(s.contactUrl);
+      if (safeContact) {
+        contactBtn.href = safeContact;
+        contactBtn.classList.remove("hidden");
+      } else {
+        contactBtn.classList.add("hidden");
+      }
+    }
+
+    function renderStats() {
+      document.getElementById("statSubjects").textContent = state.subjects.length;
+      document.getElementById("statItems").textContent = state.items.length;
+      document.getElementById("statVideos").textContent = state.items.filter(i => i.type === "video").length;
+      document.getElementById("statExams").textContent = state.items.filter(i => i.type === "exam").length;
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById("subjectsGrid");
+      const editable = canEditNow();
+      if (!state.subjects.length) {
+        grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><div>لا توجد مواد مضافة بعد.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = state.subjects.map(sub => {
+        const count = state.items.filter(i => i.subjectId === sub.id).length;
+        const active = state.selectedSubjectId === sub.id ? " active" : "";
+        const adminBtns = editable ? `
+          <div class="card-admin-strip" onclick="event.stopPropagation()">
+            <button class="btn btn-sm" onclick="openSubjectForm('${escapeHtml(sub.id)}')">✏️ تعديل</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteSubject('${escapeHtml(sub.id)}')">🗑️ حذف</button>
+          </div>` : "";
+        return `
+          <article class="subject-card${active}" style="--card-accent:${escapeHtml(sub.color || '#0f4c81')}" onclick="selectSubject('${escapeHtml(sub.id)}')">
+            <div class="subject-top">
+              <div class="subject-icon">${escapeHtml(sub.icon || "📘")}</div>
+              <span class="subject-count">${count} محتوى</span>
+            </div>
+            <h3 class="subject-name">${escapeHtml(sub.name)}</h3>
+            ${sub.meta ? `<p class="subject-meta">${escapeHtml(sub.meta)}</p>` : ""}
+            ${sub.desc ? `<p class="subject-desc">${escapeHtml(sub.desc)}</p>` : ""}
+            ${adminBtns}
+          </article>`;
+      }).join("");
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.items.filter(item => {
+        if (state.showFavoritesOnly && !state.favorites.has(item.id)) return false;
+        if (state.selectedSubjectId && item.subjectId !== state.selectedSubjectId) return false;
+        if (state.selectedType !== "all" && item.type !== state.selectedType) return false;
+        if (q) {
+          const sub = state.subjects.find(s => s.id === item.subjectId);
+          const hay = [item.title, item.desc, item.tag, item.content, sub?.name].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemsGrid");
+      const titleEl = document.getElementById("itemsSectionTitle");
+      const bc = document.getElementById("breadcrumbBar");
+
+      if (state.showFavoritesOnly) {
+        titleEl.textContent = "❤️ المفضلة المحفوظة على جهازك";
+        bc.classList.remove("hidden");
+        bc.innerHTML = `<button onclick="resetFilters()">الرئيسية</button> / <span>المفضلة</span>`;
+      } else if (state.selectedSubjectId) {
+        const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
+        titleEl.textContent = `${sub?.icon || "📘"} ${sub?.name || "محتوى المادة"}`;
+        bc.classList.remove("hidden");
+        bc.innerHTML = `<button onclick="selectSubject(null)">كل المواد</button> / <span>${escapeHtml(sub?.name || "")}</span>`;
+      } else {
+        titleEl.textContent = state.searchQuery ? `🔍 نتائج البحث عن "${state.searchQuery}"` : "🗂️ أحدث المحتوى والملخصات";
+        bc.classList.add("hidden");
+      }
+
+      document.querySelectorAll("#typeFilters .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === state.selectedType);
+      });
+
+      const list = getFilteredItems();
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">${state.showFavoritesOnly ? "💔" : "🔎"}</div>
+            <div style="font-weight:700;margin-bottom:4px;">${state.showFavoritesOnly ? "لم تحفظ أي عناصر في المفضلة بعد" : "لا يوجد محتوى يطابق اختيارك حالياً"}</div>
+            <div style="font-size:0.86rem;">${state.showFavoritesOnly ? "اضغط أيقونة القلب على أي ملخص أو فيديو لحفظه والرجوع له بسرعة." : "جرّب تغيير نوع المحتوى أو مسح كلمة البحث."}</div>
+          </div>`;
+        return;
+      }
+
+      const editable = canEditNow();
+      grid.innerHTML = list.map(item => {
+        const meta = TYPE_META[item.type] || TYPE_META.summary;
+        const sub = state.subjects.find(s => s.id === item.subjectId);
+        const isFav = state.favorites.has(item.id);
+        const dateStr = formatDate(item.createdAt);
+        const adminBtns = editable ? `
+          <button class="btn btn-sm" onclick="openItemForm('${escapeHtml(item.id)}')" title="تعديل">✏️</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('${escapeHtml(item.id)}')" title="حذف">🗑️</button>` : "";
+        return `
+          <article class="item-card">
+            <div class="item-badges">
+              <span class="type-badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+              ${item.pinned ? `<span class="pin-badge">📌 مثبت</span>` : ""}
+            </div>
+            <h3 class="item-title" onclick="openViewer('${escapeHtml(item.id)}')">${escapeHtml(item.title)}</h3>
+            <p class="item-desc">${escapeHtml(item.desc || "")}</p>
+            <div class="item-meta">
+              ${sub ? `<span>${escapeHtml(sub.icon || "📘")} ${escapeHtml(sub.name)}</span>` : ""}
+              ${item.tag ? `<span>• ${escapeHtml(item.tag)}</span>` : ""}
+              ${dateStr ? `<span>• ${dateStr}</span>` : ""}
+            </div>
+            <div class="item-footer">
+              <button class="btn btn-primary btn-sm" onclick="openViewer('${escapeHtml(item.id)}')">📖 فتح وعرض</button>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <button class="btn btn-sm btn-fav${isFav ? " active" : ""}" onclick="toggleFavorite('${escapeHtml(item.id)}')" title="حفظ بالمفضلة">${isFav ? "❤️" : "🤍"}</button>
+                ${adminBtns}
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById("favCountBadge");
+      const n = state.favorites.size;
+      badge.textContent = n;
+      badge.classList.toggle("hidden", n === 0);
+    }
+
+    /* ═══════════ تفاعلات الطالب ═══════════ */
+    function selectSubject(id) {
+      state.showFavoritesOnly = false;
+      state.selectedSubjectId = state.selectedSubjectId === id ? null : id;
+      renderAll();
+      if (state.selectedSubjectId) {
+        document.getElementById("itemsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function setTypeFilter(type) {
+      state.selectedType = type;
+      renderItems();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById("searchClearBtn").classList.toggle("hidden", !val);
+      renderItems();
+    }
+
+    function clearSearch() {
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClearBtn").classList.add("hidden");
+      renderItems();
+    }
+
+    function toggleFavoritesView() {
+      state.showFavoritesOnly = !state.showFavoritesOnly;
+      state.selectedSubjectId = null;
+      renderAll();
+      document.getElementById("itemsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      state.selectedSubjectId = null;
+      state.selectedType = "all";
+      state.showFavoritesOnly = false;
+      clearSearch();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        state.favorites.add(id);
+        showToast("تم الحفظ في المفضلة ❤️");
+      }
+      saveFavorites();
+      renderItems();
+      if (state.currentViewerItemId === id) updateViewerFavBtn();
+    }
+
+    function toggleViewerFavorite() {
+      if (state.currentViewerItemId) toggleFavorite(state.currentViewerItemId);
+    }
+
+    function updateViewerFavBtn() {
+      const btn = document.getElementById("viewerFavBtn");
+      const active = state.favorites.has(state.currentViewerItemId);
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "❤️ محفوظ بالمفضلة" : "🤍 حفظ بالمفضلة";
+    }
+
+    function openViewer(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      state.currentViewerItemId = id;
+      const meta = TYPE_META[item.type] || TYPE_META.summary;
+      const sub = state.subjects.find(s => s.id === item.subjectId);
+
+      document.getElementById("viewerTitle").innerHTML = `${meta.icon} ${escapeHtml(item.title)}`;
+
+      let html = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
+          <span class="type-badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+          ${sub ? `<span class="subject-count">${escapeHtml(sub.icon || "📘")} ${escapeHtml(sub.name)}</span>` : ""}
+          ${item.tag ? `<span class="subject-count">${escapeHtml(item.tag)}</span>` : ""}
+        </div>`;
+
+      if (item.desc) {
+        html += `<p style="color:var(--text-muted);margin:0 0 14px;font-weight:600;">${escapeHtml(item.desc)}</p>`;
+      }
+
+      if (item.url) html += renderEmbeddedMedia(item.type, item.url);
+
+      if (item.type === "code" && item.content) {
+        html += `
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>${escapeHtml(item.codeLang || "code")}</span>
+              <button type="button" class="admin-btn" id="viewerCopyCodeBtn" style="padding:3px 9px;font-size:0.74rem;">📋 نسخ الكود</button>
+            </div>
+            <pre><code>${escapeHtml(item.content)}</code></pre>
+          </div>`;
+      } else if (item.content) {
+        html += `<div class="md-content">${renderMarkdown(item.content)}</div>`;
+      }
+
+      const body = document.getElementById("viewerBody");
+      body.innerHTML = html;
+
+      // ربط أزرار نسخ الكود
+      const mainCopy = document.getElementById("viewerCopyCodeBtn");
+      if (mainCopy) mainCopy.onclick = () => copyText(item.content, "تم نسخ الكود بنجاح");
+      body.querySelectorAll(".copy-code-btn").forEach(btn => {
+        btn.onclick = () => copyText(btn.dataset.code, "تم نسخ الكود بنجاح");
+      });
+
+      const extBtn = document.getElementById("viewerExternalBtn");
+      const safe = safeUrl(item.url);
+      if (safe) {
+        extBtn.href = safe;
+        extBtn.classList.remove("hidden");
+      } else {
+        extBtn.classList.add("hidden");
+      }
+
+      updateViewerFavBtn();
+      openModal("viewerModal");
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("atl_theme", next);
+      document.getElementById("themeToggleBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      const anyOpen = document.querySelectorAll(".modal-backdrop:not(.hidden)").length > 0;
+      if (!anyOpen) document.body.style.overflow = "";
+    }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    /* ═══════════ بوابة الأدمن الحصرية (Firebase + Lock) ═══════════ */
+    async function openAdminPortal() {
+      if (state.isAdmin) {
+        openSettingsModal();
+        return;
+      }
+
+      const body = document.getElementById("adminAuthBody");
+      const title = document.getElementById("adminAuthTitle");
+
+      if (!state.firebaseReady) {
+        title.textContent = "⚙️ يلزم ربط Firebase لتفعيل الأدمن";
+        body.innerHTML = `
+          <div class="alert alert-warn">
+            <strong>الموقع جاهز للعرض للطلبة، لكن Firebase غير مربوط بعد.</strong><br/>
+            لحماية حسابك ومنع وضع كلمة المرور داخل الكود، يتم تفعيل الدخول والنشر بعد ربط مشروعك المجاني في Firebase.
+          </div>
+          <ol style="padding-right:20px;font-size:0.89rem;line-height:1.85;margin:0 0 12px;">
+            <li>افتح <strong>console.firebase.google.com</strong> وأنشئ مشروعاً مجانياً.</li>
+            <li>فعّل <strong>Authentication ← Email/Password</strong>.</li>
+            <li>أنشئ <strong>Firestore Database</strong> في وضع <strong>Test mode</strong> مؤقتاً.</li>
+            <li>انسخ كود <code>firebaseConfig</code> وضعه في بداية <code>&lt;script type="module"&gt;</code> داخل ملف <code>index.html</code>.</li>
+            <li>أعد رفع الملف على <strong>Netlify</strong> وأضف رابط الموقع في <strong>Authorized domains</strong>.</li>
+          </ol>
+          <button class="btn btn-primary" style="width:100%;" onclick="closeModal('adminAuthModal')">فهمت، سأربط Firebase</button>`;
+        openModal("adminAuthModal");
+        return;
+      }
+
+      title.textContent = "🔐 جاري التحقق...";
+      body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-soft);">⏳ جاري الاتصال بخادم الحماية...</div>`;
+      openModal("adminAuthModal");
+
+      try {
+        const ownerSnap = await state.fb.getDoc(state.fb.doc(state.db, "config", "adminOwner"));
+        if (!ownerSnap.exists() || !ownerSnap.data().isLocked) {
+          renderSetupForm();
+        } else {
+          renderLoginForm();
+        }
+      } catch (err) {
+        body.innerHTML = `
+          <div class="alert alert-danger">
+            تعذّر فحص حالة الملكية في Firestore.<br/>
+            تأكد إن قاعدة البيانات تم إنشاؤها في وضع <strong>Test mode</strong> أو إن القواعد تسمح بالقراءة لـ <code>config/adminOwner</code>.
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-soft);direction:ltr;">${escapeHtml(err.code || err.message)}</div>`;
+      }
+    }
+
+    function renderSetupForm() {
+      document.getElementById("adminAuthTitle").textContent = "🛡️ تأسيس حساب الأدمن لأول مرة";
+      document.getElementById("adminAuthBody").innerHTML = `
+        <div class="alert alert-info">
+          لا يوجد أدمن مسجل بعد. بمجرد إنشاء هذا الحساب سيتم <strong>قفل الموقع نهائياً</strong> باسمك ولن يستطيع أي شخص آخر التسجيل كأدمن أو النشر.
+        </div>
+        <div id="authErrorBox"></div>
+        <form onsubmit="handleAdminSetup(event)">
+          <div class="form-group">
+            <label class="form-label" for="setupUser">اسم المستخدم (أحرف إنجليزية وأرقام)</label>
+            <input id="setupUser" class="form-control" dir="ltr" value="${escapeHtml(DEFAULT_ADMIN_USERNAME)}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setupPass">كلمة المرور (8 أحرف على الأقل)</label>
+            <div class="password-wrap">
+              <input id="setupPass" type="password" class="form-control" minlength="8" required oninput="updateStrengthBar(this.value, 'setupPwBar')" autocomplete="new-password" placeholder="اختر كلمة مرور قوية..." />
+              <button type="button" class="pw-toggle" onclick="togglePwVisibility('setupPass', this)">👁️</button>
+            </div>
+            <div class="pw-strength"><div class="pw-strength-bar" id="setupPwBar"></div></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setupPassConfirm">تأكيد كلمة المرور</label>
+            <input id="setupPassConfirm" type="password" class="form-control" minlength="8" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="setupSubmitBtn" style="width:100%;">🔒 إنشاء الحساب وقفل الملكية باسمي</button>
+        </form>`;
+    }
+
+    function renderLoginForm() {
+      document.getElementById("adminAuthTitle").textContent = "🔐 دخول الأدمن للنشر";
+      document.getElementById("adminAuthBody").innerHTML = `
+        <div id="authErrorBox"></div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="loginUser">اسم المستخدم</label>
+            <input id="loginUser" class="form-control" dir="ltr" value="${escapeHtml(DEFAULT_ADMIN_USERNAME)}" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPass">كلمة المرور</label>
+            <div class="password-wrap">
+              <input id="loginPass" type="password" class="form-control" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle" onclick="togglePwVisibility('loginPass', this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;">دخول إلى لوحة التحكم</button>
+        </form>`;
+      applyLockCountdown();
+    }
+
+    let lockTimer = null;
+    function applyLockCountdown() {
+      if (lockTimer) clearInterval(lockTimer);
+      const btn = document.getElementById("loginSubmitBtn");
+      const errBox = document.getElementById("authErrorBox");
+      if (!btn || !errBox) return;
+      const tick = () => {
+        const { lockUntil } = getRateLimitInfo();
+        const rem = Math.ceil((lockUntil - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.disabled = true;
+          btn.textContent = `⏳ محظور مؤقتاً (${rem} ثانية)`;
+          errBox.innerHTML = `<div class="alert alert-danger">تم إيقاف المحاولات مؤقتاً لمدة 60 ثانية بسبب تكرار إدخال كلمة مرور خاطئة.</div>`;
+        } else {
+          btn.disabled = false;
+          btn.textContent = "دخول إلى لوحة التحكم";
+          if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+        }
+      };
+      tick();
+      if (getRateLimitInfo().lockUntil > Date.now()) lockTimer = setInterval(tick, 1000);
+    }
+
+    function updateStrengthBar(pw, barId) {
+      const bar = document.getElementById(barId);
+      if (!bar) return;
+      let score = 0;
+      if (pw.length >= 8) score += 25;
+      if (pw.length >= 12) score += 20;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 20;
+      if (/\d/.test(pw)) score += 15;
+      if (/[^a-zA-Z0-9]/.test(pw)) score += 20;
+      bar.style.width = Math.min(100, score) + "%";
+      bar.style.background = score < 45 ? "#dc2626" : score < 75 ? "#d97706" : "#16a34a";
+    }
+
+    function togglePwVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁️";
+    }
+
+    function mapAuthError(code) {
+      switch (code) {
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found": return "اسم المستخدم أو كلمة المرور غير صحيحة.";
+        case "auth/operation-not-allowed": return "يرجى تفعيل Email/Password من إعدادات Authentication في Firebase.";
+        case "auth/unauthorized-domain": return "رابط الموقع غير مضاف في Authorized domains داخل Firebase Authentication.";
+        case "auth/weak-password": return "كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل.";
+        case "auth/too-many-requests": return "تم حظر المحاولات مؤقتاً من Firebase، انتظر قليلاً وحاول مجدداً.";
+        case "auth/email-already-in-use": return "اسم المستخدم هذا مستخدم مسبقاً في Firebase.";
+        default: return `حدث خطأ (${code || "غير معروف"}).`;
+      }
+    }
+
+    async function handleAdminSetup(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("authErrorBox");
+      const btn = document.getElementById("setupSubmitBtn");
+      const username = document.getElementById("setupUser").value.trim();
+      const pw = document.getElementById("setupPass").value;
+      const pw2 = document.getElementById("setupPassConfirm").value;
+
+      if (pw !== pw2) {
+        errBox.innerHTML = `<div class="alert alert-danger">كلمتا المرور غير متطابقتين.</div>`;
+        return;
+      }
+      const email = toInternalEmail(username);
+      if (!email) {
+        errBox.innerHTML = `<div class="alert alert-danger">اكتب اسم مستخدم صحيح بالأحرف الإنجليزية أو الأرقام.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري التأسيس...";
+      errBox.innerHTML = "";
+      let createdUser = null;
+      try {
+        const cred = await state.fb.createUserWithEmailAndPassword(state.auth, email, pw);
+        createdUser = cred.user;
+
+        const ownerRef = state.fb.doc(state.db, "config", "adminOwner");
+        await state.fb.runTransaction(state.db, async (tx) => {
+          const snap = await tx.get(ownerRef);
+          if (snap.exists() && snap.data().isLocked) {
+            throw new Error("ALREADY_LOCKED");
+          }
+          tx.set(ownerRef, {
+            adminUid: cred.user.uid,
+            isLocked: true,
+            createdAt: state.fb.serverTimestamp()
+          });
+        });
+
+        await state.fb.setDoc(state.fb.doc(state.db, "config", "adminProfile"), {
+          username,
+          updatedAt: state.fb.serverTimestamp()
+        });
+
+        state.adminUsername = username;
+        setAdminState(true, cred.user);
+        closeModal("adminAuthModal");
+        showToast("🎉 تم إنشاء حساب الأدمن وقفل الملكية بنجاح! لا تنس نسخ قواعد أمان Firestore.");
+        openSettingsModal("security");
+      } catch (err) {
+        if (createdUser) {
+          try { await createdUser.delete(); } catch {}
+          try { await state.fb.signOut(state.auth); } catch {}
+        }
+        const msg = err.message === "ALREADY_LOCKED"
+          ? "تم تسجيل أدمن مسبقاً وقفل الموقع."
+          : mapAuthError(err.code) + (err.code ? "" : " تأكد من أن Firestore في وضع Test mode.");
+        errBox.innerHTML = `<div class="alert alert-danger">${escapeHtml(msg)}</div>`;
+        btn.disabled = false;
+        btn.textContent = "🔒 إنشاء الحساب وقفل الملكية باسمي";
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const { attempts, lockUntil } = getRateLimitInfo();
+      if (lockUntil > Date.now()) { applyLockCountdown(); return; }
+
+      const errBox = document.getElementById("authErrorBox");
+      const btn = document.getElementById("loginSubmitBtn");
+      const username = document.getElementById("loginUser").value.trim();
+      const pw = document.getElementById("loginPass").value;
+      const email = toInternalEmail(username);
+      if (!email) {
+        errBox.innerHTML = `<div class="alert alert-danger">اسم المستخدم غير صالح.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري الدخول...";
+      errBox.innerHTML = "";
+
+      try {
+        const cred = await state.fb.signInWithEmailAndPassword(state.auth, email, pw);
+        const ownerSnap = await state.fb.getDoc(state.fb.doc(state.db, "config", "adminOwner"));
+        if (!ownerSnap.exists() || ownerSnap.data().adminUid !== cred.user.uid) {
+          await state.fb.signOut(state.auth);
+          throw { code: "unauthorized-admin" };
+        }
+        setRateLimitInfo(0, 0);
+        state.adminUsername = username;
+        setAdminState(true, cred.user);
+        closeModal("adminAuthModal");
+        showToast("أهلاً بك يا أدمن! يمكنك الآن النشر والتعديل.");
+      } catch (err) {
+        const nextAttempts = attempts + 1;
+        if (nextAttempts >= 5) {
+          setRateLimitInfo(0, Date.now() + 60000);
+          applyLockCountdown();
+        } else {
+          setRateLimitInfo(nextAttempts, 0);
+          const msg = err.code === "unauthorized-admin"
+            ? "هذا الحساب غير مخوّل بإدارة المكتبة."
+            : `${mapAuthError(err.code)} (متبقي ${5 - nextAttempts} محاولات)`;
+          errBox.innerHTML = `<div class="alert alert-danger">${escapeHtml(msg)}</div>`;
+          btn.disabled = false;
+          btn.textContent = "دخول إلى لوحة التحكم";
+        }
+      }
+    }
+
+    async function adminSignOut() {
+      if (state.firebaseReady) {
+        await state.fb.signOut(state.auth);
+      }
+      setAdminState(false, null);
+      showToast("تم تسجيل الخروج بنجاح");
+    }
+
+    function toggleStudentPreview() {
+      state.studentPreview = !state.studentPreview;
+      document.getElementById("studentPreviewBtn").textContent = state.studentPreview ? "🛠️ العودة للتحكم" : "👁️ معاينة كطالب";
+      renderAll();
+      showToast(state.studentPreview ? "تعاين الموقع الآن كما يراه الطالب" : "عدت إلى وضع التحكم الكامل");
+    }
+
+    /* ═══════════ إدارة المواد والمحتوى (CRUD) ═══════════ */
+    function openItemForm(editId = null) {
+      if (!canEditNow()) return;
+      const sel = document.getElementById("itemSubjectInput");
+      if (!state.subjects.length) {
+        showToast("أضف مادة دراسية أولاً قبل نشر المحتوى", true);
+        openSubjectForm();
+        return;
+      }
+      sel.innerHTML = state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon || "📘")} ${escapeHtml(s.name)}</option>`).join("");
+
+      document.getElementById("itemForm").reset();
+      document.getElementById("editItemId").value = editId || "";
+
+      if (editId) {
+        const it = state.items.find(i => i.id === editId);
+        if (!it) return;
+        document.getElementById("itemFormTitle").textContent = "✏️ تعديل المحتوى";
+        document.getElementById("itemTitleInput").value = it.title || "";
+        document.getElementById("itemSubjectInput").value = it.subjectId || state.subjects[0].id;
+        document.getElementById("itemTypeInput").value = it.type || "summary";
+        document.getElementById("itemTagInput").value = it.tag || "";
+        document.getElementById("itemPinnedInput").checked = !!it.pinned;
+        document.getElementById("itemDescInput").value = it.desc || "";
+        document.getElementById("itemUrlInput").value = it.url || "";
+        document.getElementById("itemContentInput").value = it.content || "";
+        document.getElementById("itemCodeLangInput").value = it.codeLang || "arduino";
+      } else {
+        document.getElementById("itemFormTitle").textContent = "➕ نشر محتوى جديد";
+        if (state.selectedSubjectId) sel.value = state.selectedSubjectId;
+      }
+      updateItemFormFields();
+      openModal("itemFormModal");
+    }
+
+    function updateItemFormFields() {
+      const type = document.getElementById("itemTypeInput").value;
+      const urlGrp = document.getElementById("itemUrlGroup");
+      const urlLbl = document.getElementById("itemUrlLabel");
+      const urlHint = document.getElementById("itemUrlHint");
+      const contentLbl = document.getElementById("itemContentLabel");
+      const codeGrp = document.getElementById("itemCodeLangGroup");
+
+      codeGrp.classList.toggle("hidden", type !== "code");
+      if (type === "summary" || type === "code") {
+        urlGrp.classList.add("hidden");
+        contentLbl.textContent = type === "code"
+          ? "اكتب الكود البرمجي هنا"
+          : "محتوى الملخص (يدعم # عناوين و**عريض** وقوائم وجداول)";
+      } else {
+        urlGrp.classList.remove("hidden");
+        if (type === "video") {
+          urlLbl.textContent = "رابط الفيديو (YouTube أو Google Drive أو MP4)";
+          urlHint.textContent = "مثال: https://www.youtube.com/watch?v=... أو رابط Drive عام.";
+          contentLbl.textContent = "ملاحظات أو شرح أسفل الفيديو (اختياري)";
+        } else if (type === "pdf" || type === "exam") {
+          urlLbl.textContent = "رابط ملف PDF أو Google Drive (اختياري إن كتبت الأسئلة بالأسفل)";
+          urlHint.textContent = "اضبط المشاركة في Google Drive على: أي شخص لديه الرابط (Viewer).";
+          contentLbl.textContent = "ملخص أو نص الامتحان / الأسئلة (اختياري)";
+        } else if (type === "image") {
+          urlLbl.textContent = "رابط الصورة المباشر أو Google Drive";
+          urlHint.textContent = "تأكد أن الرابط مباشر للصورة أو مشارك للعامة على Drive.";
+          contentLbl.textContent = "شرح المخطط أو الصورة (اختياري)";
+        }
+      }
+    }
+
+    async function saveItem(e) {
+      e.preventDefault();
+      if (!state.firebaseReady || !state.isAdmin) return;
+      const id = document.getElementById("editItemId").value;
+      const urlVal = document.getElementById("itemUrlInput").value.trim();
+      if (urlVal && !safeUrl(urlVal)) {
+        showToast("الرابط يجب أن يبدأ بـ https:// أو http://", true);
+        return;
+      }
+
+      const data = {
+        title: document.getElementById("itemTitleInput").value.trim(),
+        subjectId: document.getElementById("itemSubjectInput").value,
+        type: document.getElementById("itemTypeInput").value,
+        tag: document.getElementById("itemTagInput").value.trim(),
+        pinned: document.getElementById("itemPinnedInput").checked,
+        desc: document.getElementById("itemDescInput").value.trim(),
+        url: urlVal,
+        content: document.getElementById("itemContentInput").value,
+        codeLang: document.getElementById("itemCodeLangInput").value.trim() || "arduino",
+        updatedAt: state.fb.serverTimestamp()
+      };
+
+      const btn = document.getElementById("saveItemBtn");
+      btn.disabled = true;
+      try {
+        if (id) {
+          await state.fb.updateDoc(state.fb.doc(state.db, "items", id), data);
+          showToast("تم تحديث المحتوى بنجاح");
+        } else {
+          data.createdAt = state.fb.serverTimestamp();
+          await state.fb.addDoc(state.fb.collection(state.db, "items"), data);
+          showToast("تم نشر المحتوى لجميع الطلبة 🎉");
+        }
+        closeModal("itemFormModal");
+        await loadPublicData();
+      } catch (err) {
+        console.error(err);
+        showToast("تعذّر الحفظ — تأكد من قواعد أمان Firestore (" + (err.code || "") + ")", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteItem(id) {
+      if (!state.firebaseReady || !state.isAdmin) return;
+      if (!confirm("هل تريد حذف هذا المحتوى نهائياً من الموقع؟")) return;
+      try {
+        await state.fb.deleteDoc(state.fb.doc(state.db, "items", id));
+        showToast("تم حذف المحتوى");
+        await loadPublicData();
+      } catch (err) {
+        showToast("تعذّر الحذف (" + (err.code || "") + ")", true);
+      }
+    }
+
+    function openSubjectManager() {
+      if (!canEditNow()) return;
+      const list = document.getElementById("subjectManagerList");
+      list.innerHTML = state.subjects.map(s => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-elevated);">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="font-size:1.3rem;">${escapeHtml(s.icon || "📘")}</span>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:0.95rem;">${escapeHtml(s.name)}</div>
+              <div style="font-size:0.76rem;color:var(--text-soft);">${state.items.filter(i => i.subjectId === s.id).length} محتوى • ترتيب: ${s.order ?? 1}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn btn-sm" onclick="openSubjectForm('${escapeHtml(s.id)}')">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteSubject('${escapeHtml(s.id)}')">🗑️</button>
+          </div>
+        </div>`).join("");
+      openModal("subjectManagerModal");
+    }
+
+    function renderColorSwatches(selected) {
+      const wrap = document.getElementById("colorSwatches");
+      wrap.innerHTML = COLOR_PRESETS.map(c => `
+        <button type="button" class="swatch${c === selected ? " selected" : ""}" style="background:${c};" onclick="selectSwatch('${c}')"></button>`).join("");
+    }
+    function selectSwatch(c) {
+      document.getElementById("subColorInput").value = c;
+      renderColorSwatches(c);
+    }
+
+    function openSubjectForm(editId = null) {
+      if (!canEditNow()) return;
+      document.getElementById("subjectForm").reset();
+      document.getElementById("editSubjectId").value = editId || "";
+      let color = COLOR_PRESETS[0];
+      if (editId) {
+        const s = state.subjects.find(x => x.id === editId);
+        if (!s) return;
+        document.getElementById("subjectFormTitle").textContent = "✏️ تعديل المادة";
+        document.getElementById("subNameInput").value = s.name || "";
+        document.getElementById("subMetaInput").value = s.meta || "";
+        document.getElementById("subDescInput").value = s.desc || "";
+        document.getElementById("subIconInput").value = s.icon || "📘";
+        document.getElementById("subOrderInput").value = s.order ?? 1;
+        color = s.color || COLOR_PRESETS[0];
+      } else {
+        document.getElementById("subjectFormTitle").textContent = "➕ إضافة مادة جديدة";
+        document.getElementById("subOrderInput").value = state.subjects.length + 1;
+      }
+      document.getElementById("subColorInput").value = color;
+      renderColorSwatches(color);
+      openModal("subjectFormModal");
+    }
+
+    async function saveSubject(e) {
+      e.preventDefault();
+      if (!state.firebaseReady || !state.isAdmin) return;
+      const id = document.getElementById("editSubjectId").value;
+      const data = {
+        name: document.getElementById("subNameInput").value.trim(),
+        meta: document.getElementById("subMetaInput").value.trim(),
+        desc: document.getElementById("subDescInput").value.trim(),
+        icon: document.getElementById("subIconInput").value.trim() || "📘",
+        order: Number(document.getElementById("subOrderInput").value || 1),
+        color: document.getElementById("subColorInput").value || "#0f4c81"
+      };
+      try {
+        if (id) {
+          await state.fb.setDoc(state.fb.doc(state.db, "subjects", id), data, { merge: true });
+          showToast("تم تحديث المادة");
+        } else {
+          await state.fb.addDoc(state.fb.collection(state.db, "subjects"), data);
+          showToast("تمت إضافة المادة الجديدة");
+        }
+        closeModal("subjectFormModal");
+        await loadPublicData();
+        if (!document.getElementById("subjectManagerModal").classList.contains("hidden")) openSubjectManager();
+      } catch (err) {
+        showToast("تعذّر حفظ المادة (" + (err.code || "") + ")", true);
+      }
+    }
+
+    async function deleteSubject(id) {
+      if (!state.firebaseReady || !state.isAdmin) return;
+      const count = state.items.filter(i => i.subjectId === id).length;
+      if (!confirm(count > 0 ? `تضم هذه المادة ${count} محتوى. هل تريد حذف المادة وكل المحتوى بداخلها؟` : "هل تريد حذف هذه المادة؟")) return;
+      try {
+        const itemsToDel = state.items.filter(i => i.subjectId === id);
+        await Promise.all(itemsToDel.map(i => state.fb.deleteDoc(state.fb.doc(state.db, "items", i.id))));
+        await state.fb.deleteDoc(state.fb.doc(state.db, "subjects", id));
+        if (state.selectedSubjectId === id) state.selectedSubjectId = null;
+        showToast("تم حذف المادة بنجاح");
+        await loadPublicData();
+        if (!document.getElementById("subjectManagerModal").classList.contains("hidden")) openSubjectManager();
+      } catch (err) {
+        showToast("تعذّر حذف المادة (" + (err.code || "") + ")", true);
+      }
+    }
+
+    async function seedStarterData() {
+      if (!state.firebaseReady || !state.isAdmin) return;
+      if (!confirm("سيتم نسخ المواد والملخصات التمهيدية إلى قاعدة بيانات Firebase لتتمكن من تعديلها وحذفها بحرية. متابعة؟")) return;
+      try {
+        await Promise.all(STARTER_SUBJECTS.map(s => {
+          const { id, ...rest } = s;
+          return state.fb.setDoc(state.fb.doc(state.db, "subjects", id), rest, { merge: true });
+        }));
+        await Promise.all(STARTER_ITEMS.map(it => {
+          const { id, ...rest } = it;
+          return state.fb.setDoc(state.fb.doc(state.db, "items", id), rest, { merge: true });
+        }));
+        showToast("تم استيراد البيانات التمهيدية إلى Firebase بنجاح!");
+        await loadPublicData();
+        openSubjectManager();
+      } catch (err) {
+        showToast("تعذّر الاستيراد (" + (err.code || "") + ")", true);
+      }
+    }
+
+    /* ═══════════ الإعدادات والأمان وقواعد Firestore ═══════════ */
+    function buildFirestoreRules(uid) {
+      return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "${uid}";
+    }
+
+    // القراءة مفتوحة لجميع الطلبة، والتعديل/النشر للأدمن فقط
+    match /subjects/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /items/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /config/siteSettings {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /config/adminProfile {
+      allow read, write: if isAdmin();
+    }
+    // قفل ملكية الأدمن بشكل دائم
+    match /config/adminOwner {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}`;
+    }
+
+    function openSettingsModal(defaultTab = "site") {
+      if (!state.isAdmin) return;
+      const s = state.siteSettings;
+      document.getElementById("cfgTitle").value = s.title || "";
+      document.getElementById("cfgSubtitle").value = s.subtitle || "";
+      document.getElementById("cfgHeroTitle").value = s.heroTitle || "";
+      document.getElementById("cfgHeroDesc").value = s.heroDesc || "";
+      document.getElementById("cfgAnnouncement").value = s.announcement || "";
+      document.getElementById("cfgContact").value = s.contactUrl || "";
+
+      document.getElementById("secUsername").textContent = state.adminUsername || DEFAULT_ADMIN_USERNAME;
+      document.getElementById("secAdminUid").textContent = state.adminUid || "—";
+      document.getElementById("firestoreRulesCode").textContent = buildFirestoreRules(state.adminUid || "YOUR_ADMIN_UID");
+      switchSettingsTab(defaultTab);
+      openModal("settingsModal");
+    }
+
+    function switchSettingsTab(tab) {
+      const isSite = tab === "site";
+      document.getElementById("settingsSiteTab").classList.toggle("hidden", !isSite);
+      document.getElementById("settingsSecurityTab").classList.toggle("hidden", isSite);
+      document.getElementById("tabSiteBtn").classList.toggle("active", isSite);
+      document.getElementById("tabSecBtn").classList.toggle("active", !isSite);
+    }
+
+    async function saveSiteSettings(e) {
+      e.preventDefault();
+      if (!state.firebaseReady || !state.isAdmin) return;
+      const contactUrl = document.getElementById("cfgContact").value.trim();
+      if (contactUrl && !safeUrl(contactUrl)) {
+        showToast("رابط التواصل يجب أن يبدأ بـ https://", true);
+        return;
+      }
+      const next = {
+        title: document.getElementById("cfgTitle").value.trim() || "مكتبة أسيوط التكنولوجية",
+        subtitle: document.getElementById("cfgSubtitle").value.trim(),
+        heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
+        heroDesc: document.getElementById("cfgHeroDesc").value.trim(),
+        announcement: document.getElementById("cfgAnnouncement").value.trim(),
+        contactUrl
+      };
+      try {
+        await state.fb.setDoc(state.fb.doc(state.db, "config", "siteSettings"), next, { merge: true });
+        state.siteSettings = next;
+        applySiteSettings();
+        showToast("تم حفظ إعدادات الموقع بنجاح");
+      } catch (err) {
+        showToast("تعذّر حفظ الإعدادات (" + (err.code || "") + ")", true);
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (!state.firebaseReady || !state.adminUser) return;
+      const oldPw = document.getElementById("oldPwInput").value;
+      const newPw = document.getElementById("newPwInput").value;
+      const confirmPw = document.getElementById("confirmNewPwInput").value;
+      if (newPw !== confirmPw) {
+        showToast("كلمتا المرور الجديدتان غير متطابقتين", true);
+        return;
+      }
+      try {
+        const cred = state.fb.EmailAuthProvider.credential(state.adminUser.email, oldPw);
+        await state.fb.reauthenticateWithCredential(state.adminUser, cred);
+        await state.fb.updatePassword(state.adminUser, newPw);
+        document.getElementById("changePwForm").reset();
+        updateStrengthBar("", "changePwStrength");
+        showToast("✅ تم تغيير كلمة مرور الأدمن بنجاح");
+      } catch (err) {
+        showToast(mapAuthError(err.code), true);
+      }
+    }
+
+    function copyFirestoreRules() {
+      copyText(document.getElementById("firestoreRulesCode").textContent, "تم نسخ قواعد أمان Firestore بنجاح!");
+    }
+
+    /* ═══════════ تصدير الدوال لاستخدام الأزرار ═══════════ */
+    Object.assign(window, {
+      selectSubject, setTypeFilter, handleSearch, clearSearch, toggleFavoritesView, resetFilters,
+      toggleFavorite, toggleViewerFavorite, openViewer, toggleTheme, closeModal, backdropClose,
+      openAdminPortal, handleAdminSetup, handleAdminLogin, adminSignOut, toggleStudentPreview,
+      updateStrengthBar, togglePwVisibility, openItemForm, updateItemFormFields, saveItem, deleteItem,
+      openSubjectManager, openSubjectForm, selectSwatch, saveSubject, deleteSubject, seedStarterData,
+      openSettingsModal, switchSettingsTab, saveSiteSettings, handleChangePassword, copyFirestoreRules, copyText
+    });
+
+    // إغلاق النوافذ بزر ESC
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach(m => closeModal(m.id));
+      }
+    });
+
+    // استرجاع المظهر المحفوظ وتشغيل التطبيق
+    const savedTheme = localStorage.getItem("atl_theme") || "light";
+    document.documentElement.dataset.theme = savedTheme;
+    document.getElementById("themeToggleBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
