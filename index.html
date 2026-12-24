@@ -1448,17 +1448,17 @@
 
   <script type="module">
     /* ════════════════════════════════════════════════════════════════════
-       🔧 إعدادات الربط مع Firebase — استبدل القيم التالية بقيم مشروعك
-       من: Firebase Console → Project settings → Your apps → Web (</>)
+       🔧 إعدادات الربط مع Firebase — مشروع assiut-library
        (لا تضع كلمة المرور أبداً داخل هذا الملف!)
        ════════════════════════════════════════════════════════════════════ */
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyA2LY1RCFMG2n5tY1IxhiD0KY6_koOd2S4",
+      authDomain: "assiut-library.firebaseapp.com",
+      projectId: "assiut-library",
+      storageBucket: "assiut-library.firebasestorage.app",
+      messagingSenderId: "876231696336",
+      appId: "1:876231696336:web:5f3a127999f705a192e3d5",
+      measurementId: "G-8G4VWF2PKZ"
     };
 
     const DEFAULT_ADMIN_USERNAME = "Ahmed";
@@ -1737,6 +1737,7 @@ void loop() {
       db: null,
       fb: null,
       isAdmin: false,
+      isSettingUp: false,
       adminUser: null,
       adminUid: null,
       adminUsername: DEFAULT_ADMIN_USERNAME,
@@ -2041,6 +2042,7 @@ void loop() {
 
         // متابعة جلسة الأدمن إن كان مسجلاً بالفعل
         state.fb.onAuthStateChanged(state.auth, async (user) => {
+          if (state.isSettingUp) return;
           if (!user) {
             setAdminState(false, null);
             return;
@@ -2449,7 +2451,7 @@ void loop() {
             <li>فعّل <strong>Authentication ← Email/Password</strong>.</li>
             <li>أنشئ <strong>Firestore Database</strong> في وضع <strong>Test mode</strong> مؤقتاً.</li>
             <li>انسخ كود <code>firebaseConfig</code> وضعه في بداية <code>&lt;script type="module"&gt;</code> داخل ملف <code>index.html</code>.</li>
-            <li>أعد رفع الملف على <strong>Netlify</strong> وأضف رابط الموقع في <strong>Authorized domains</strong>.</li>
+            <li>أعد رفع الملف على <strong>GitHub Pages</strong> وأضف رابط الموقع في <strong>Authorized domains</strong>.</li>
           </ol>
           <button class="btn btn-primary" style="width:100%;" onclick="closeModal('adminAuthModal')">فهمت، سأربط Firebase</button>`;
         openModal("adminAuthModal");
@@ -2606,6 +2608,7 @@ void loop() {
       btn.textContent = "⏳ جاري التأسيس...";
       errBox.innerHTML = "";
       let createdUser = null;
+      state.isSettingUp = true;
       try {
         const cred = await state.fb.createUserWithEmailAndPassword(state.auth, email, pw);
         createdUser = cred.user;
@@ -2644,6 +2647,8 @@ void loop() {
         errBox.innerHTML = `<div class="alert alert-danger">${escapeHtml(msg)}</div>`;
         btn.disabled = false;
         btn.textContent = "🔒 إنشاء الحساب وقفل الملكية باسمي";
+      } finally {
+        state.isSettingUp = false;
       }
     }
 
