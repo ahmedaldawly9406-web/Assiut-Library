@@ -493,13 +493,19 @@
     }
 
     /* حل تداخل الهيدر الثابت عند التمرير للأقسام */
-    #subjectsSection,
-    #itemsSection {
+    #yearsView,
+    #termsView,
+    #subjectsView,
+    #foldersView,
+    #itemsView {
       scroll-margin-top: calc(var(--header-h, 69px) + var(--admin-bar-h, 0px) + 18px);
     }
     @media (max-width: 720px) {
-      body.has-admin-bar #subjectsSection,
-      body.has-admin-bar #itemsSection {
+      body.has-admin-bar #yearsView,
+      body.has-admin-bar #termsView,
+      body.has-admin-bar #subjectsView,
+      body.has-admin-bar #foldersView,
+      body.has-admin-bar #itemsView {
         scroll-margin-top: 18px;
       }
     }
@@ -922,6 +928,699 @@
       gap: 8px;
       margin-top: 14px;
       flex-wrap: wrap;
+    }
+
+    
+    /* ═══════════ الهيرو المضغوط في الصفحات الداخلية ═══════════ */
+    .hero.hero-compact {
+      padding: 16px 0 14px;
+    }
+    .hero.hero-compact .hero-pill,
+    .hero.hero-compact h1,
+    .hero.hero-compact > .container > p,
+    .hero.hero-compact .stats-row {
+      display: none;
+    }
+    .hero.hero-compact .search-box {
+      margin: 0 auto;
+    }
+
+    /* ═══════════ شريط المسار وزر الرجوع ═══════════ */
+    .path-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .back-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .path-trail {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      min-width: 0;
+      flex: 1;
+    }
+    .path-crumb {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    .path-crumb:hover {
+      background: var(--primary-soft);
+    }
+    .path-sep {
+      color: var(--text-soft);
+      opacity: 0.65;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    .path-current {
+      color: var(--text);
+      font-weight: 800;
+      padding: 3px 5px;
+      font-size: 0.85rem;
+    }
+
+    /* حركة دخول ناعمة عند الانتقال بين المستويات */
+    .view-stage {
+      animation: viewFadeIn 0.22s ease-out;
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* حل تداخل الهيدر الثابت عند التمرير */
+    #mainContent {
+      scroll-margin-top: calc(var(--header-h, 69px) + var(--admin-bar-h, 0px) + 12px);
+    }
+    @media (max-width: 720px) {
+      body.has-admin-bar #mainContent {
+        scroll-margin-top: 12px;
+      }
+    }
+
+    .stage-heading-wrap {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-title {
+      margin: 0;
+      font-size: clamp(1.18rem, 2.5vw, 1.38rem);
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-sub {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* ═══════════ المستوى 1: بطاقات الفرق الدراسية الأربع ═══════════ */
+    .years-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .year-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .year-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--year-color, var(--primary)), color-mix(in srgb, var(--year-color, var(--primary)) 55%, #fff));
+    }
+    .year-card::after {
+      content: "";
+      position: absolute;
+      top: -42px;
+      left: -42px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--year-color, var(--primary)) 12%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .year-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--year-color, var(--primary));
+    }
+    .year-card:active {
+      transform: translateY(-1px);
+    }
+    .year-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .year-badge-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--year-color, var(--primary)) 13%, var(--bg-card));
+      border: 1.5px solid color-mix(in srgb, var(--year-color, var(--primary)) 28%, transparent);
+      color: var(--year-color, var(--primary));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .year-badge-box {
+      background: color-mix(in srgb, var(--year-color, var(--primary)) 24%, var(--bg-card));
+      color: #f8fafc;
+    }
+    .year-num {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .year-num-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .year-emoji {
+      font-size: 1.75rem;
+      opacity: 0.9;
+    }
+    .year-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+    }
+    .year-desc {
+      margin: -6px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+    .year-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+    .mini-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .enter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--year-color, var(--primary));
+      transition: transform 0.16s ease;
+    }
+    [data-theme="dark"] .enter-pill {
+      color: color-mix(in srgb, var(--year-color, var(--primary)) 72%, #fff);
+    }
+    .year-card:hover .enter-pill {
+      transform: translateX(-4px);
+    }
+
+    /* شريط هادئ أسفل الفرق الأربعة للوصول السريع للكل أو الأحدث */
+    .home-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    /* ═══════════ المستوى 2: بطاقات الترم الأول والثاني ═══════════ */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .term-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .term-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--term-color, var(--primary));
+    }
+    .term-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--term-color, var(--primary));
+    }
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .term-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--term-color, var(--primary)) 14%, var(--bg-card));
+      border: 1.5px solid color-mix(in srgb, var(--term-color, var(--primary)) 26%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+    .term-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .term-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .term-subjects-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 30px;
+      align-items: center;
+    }
+    .preview-chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .term-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    /* تفصيلات مصغرة داخل بطاقة المادة */
+    .subject-mini-breakdown {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .sub-br-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* ═══════════ المستوى 4: بانر المادة ونظام الملفات والأفرع ═══════════ */
+    .subject-hero {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .subject-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--sub-color, var(--primary));
+    }
+    .subject-hero-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      min-width: 0;
+      flex: 1;
+    }
+    .subject-hero-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--sub-color, var(--primary)) 13%, var(--bg-card));
+      border: 1.5px solid color-mix(in srgb, var(--sub-color, var(--primary)) 26%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+    .subject-hero-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .subject-hero-title {
+      margin: 4px 0 4px;
+      font-size: clamp(1.18rem, 2.8vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .subject-hero-desc {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+    .subject-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-self: center;
+    }
+
+    .folders-section-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      margin: 18px 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .folders-section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .folders-grid.extra-folders {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .folder-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 17px;
+      padding: 18px 18px 15px;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    /* لسان مجلد لطيف أعلى البطاقة يعطي إحساس نظام الملفات */
+    .folder-card::before {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      right: 18px;
+      width: 48px;
+      height: 5px;
+      border-radius: 0 0 6px 6px;
+      background: var(--folder-color, var(--primary));
+    }
+    .folder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--folder-color, var(--primary));
+    }
+    .folder-card.is-empty {
+      background: color-mix(in srgb, var(--bg-card) 82%, var(--bg-elevated));
+    }
+    .folder-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .folder-icon-tile {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--folder-color, var(--primary)) 13%, var(--bg-card));
+      border: 1px solid color-mix(in srgb, var(--folder-color, var(--primary)) 26%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .folder-icon-tile {
+      background: color-mix(in srgb, var(--folder-color, var(--primary)) 22%, var(--bg-card));
+    }
+    .folder-count-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--folder-color, var(--primary)) 12%, var(--bg-elevated));
+      color: var(--folder-color, var(--primary));
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .folder-count-pill {
+      color: color-mix(in srgb, var(--folder-color, var(--primary)) 72%, #fff);
+    }
+    .folder-card.is-empty .folder-count-pill {
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+    }
+    .folder-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .folder-desc {
+      margin: -4px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .folder-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--folder-color, var(--primary));
+    }
+    [data-theme="dark"] .folder-footer {
+      color: color-mix(in srgb, var(--folder-color, var(--primary)) 74%, #fff);
+    }
+    .folder-card.is-empty .folder-footer {
+      color: var(--text-soft);
+    }
+    .folder-admin-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    /* قسم المثبتات السريعة داخل المادة */
+    .pinned-strip {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .pinned-strip-title {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pinned-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pinned-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: right;
+      width: 100%;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pinned-row:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .pinned-row-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .pinned-row-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* شارة المسار الكامل داخل نتائج البحث والمفضلة */
+    .item-path-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* شريط تصفية إدارة المواد حسب الفرقة */
+    .mgr-filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .year-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .year-tag-pill.inferred {
+      background: var(--amber-soft);
+      color: var(--amber);
     }
 
     /* ═══════════ النوافذ المنبثقة (Modals) ═══════════ */
@@ -1538,6 +2237,16 @@
       .icon-btn { width: 40px; height: 40px; border-radius: 10px; font-size: 0.98rem; }
       .header-inner { padding: 9px 0; gap: 8px; }
       .header-tools { gap: 6px; }
+      .years-grid { grid-template-columns: 1fr; gap: 12px; }
+      .terms-grid { grid-template-columns: 1fr; gap: 12px; }
+      .folders-grid { grid-template-columns: 1fr; gap: 10px; }
+      .folders-grid.extra-folders { grid-template-columns: 1fr; gap: 10px; }
+      .year-card { padding: 18px 16px; }
+      .term-card { padding: 18px 16px; }
+      .subject-hero { padding: 16px; }
+      .subject-hero-icon { width: 50px; height: 50px; font-size: 1.5rem; }
+      .subject-hero-actions { width: 100%; }
+      .subject-hero-actions .btn { flex: 1; }
       .subjects-grid { grid-template-columns: 1fr; }
       .items-grid { grid-template-columns: 1fr; }
       .hero { padding: 22px 0 18px; }
@@ -1547,6 +2256,9 @@
       .modal-footer { padding: 10px 14px; justify-content: stretch; }
       .modal-footer .btn { flex: 1; }
       .source-switch { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) and (min-width: 561px) {
+      .folders-grid.extra-folders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 390px) {
       .container { padding: 0 12px; }
@@ -1608,11 +2320,11 @@
   </header>
 
   <!-- الهيرو والبحث -->
-  <section class="hero">
+  <section class="hero" id="heroSection">
     <div class="container hero-card">
       <div class="hero-pill">🎓 متاحة مجاناً لجميع الطلبة بدون تسجيل دخول</div>
       <h1 id="heroTitle">مكتبة المواد والتلخيصات والامتحانات</h1>
-      <p id="heroDesc">تصفّح المواد الدراسية، اقرأ التلخيصات، افتح ملفات PDF وشاهد الفيديوهات التعليمية والأكواد مباشرة من داخل الموقع.</p>
+      <p id="heroDesc">اختر فرقتك الدراسية ثم الترم والمادة لتصل مباشرة إلى التلخيصات، فيديوهات الشرح، ملفات PDF، الامتحانات السابقة والأكواد بكل تنظيم وهدوء.</p>
 
       <div class="search-box">
         <label for="searchInput" class="sr-only">ابحث في محتوى المكتبة</label>
@@ -1636,40 +2348,86 @@
       ℹ️ يتم عرض محتوى تمهيدي للتصفح الآن. لإضافة ورفع ملفات ومواد جديدة تظهر لكل الطلبة، تأكد من ربط إعدادات <strong>Firebase</strong> ثم الدخول من أيقونة القفل.
     </div>
 
-    <!-- قسم المواد الدراسية -->
-    <section id="subjectsSection" aria-labelledby="subjectsSectionHeading">
+    <!-- شريط المسار وزر الرجوع (يظهر داخل الفرق / الترمات / المواد / الأقسام / البحث) -->
+    <nav id="pathBar" class="path-bar hidden" aria-label="مسار التنقل">
+      <button type="button" class="back-btn" data-action="go-back">→ رجوع</button>
+      <div class="path-trail" id="pathTrail"></div>
+    </nav>
+
+    <!-- ═══ المستوى 1: اختيار الفرقة الدراسية (الأولى / الثانية / الثالثة / الرابعة) ═══ -->
+    <section id="yearsView" class="view-stage" aria-labelledby="yearsViewHeading">
+      <div class="stage-heading-wrap">
+        <div>
+          <h2 class="stage-title" id="yearsViewHeading">🎓 اختر الفرقة الدراسية</h2>
+          <p class="stage-sub">ادخل على فرقتك لعرض الترم الأول والترم الثاني ثم المواد وأقسام كل مادة</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-accent hidden" id="yearsAdminAddBtn" data-action="open-subject-form">➕ إضافة مادة جديدة</button>
+      </div>
+      <div class="years-grid" id="yearsGrid"></div>
+      <div class="home-quick-bar">
+        <span>هل تبحث عن ملف معين بسرعة؟ اكتب اسمه في شريط البحث بالأعلى أو:</span>
+        <button type="button" class="btn btn-sm" data-action="open-all-latest">🗂️ استعراض أحدث الملفات</button>
+      </div>
+    </section>
+
+    <!-- ═══ المستوى 2: اختيار الترم داخل الفرقة (الترم الأول / الترم الثاني) ═══ -->
+    <section id="termsView" class="view-stage hidden" aria-labelledby="termsViewHeading">
+      <div class="stage-heading-wrap">
+        <div>
+          <h2 class="stage-title" id="termsViewHeading">📅 اختر الترم الدراسي</h2>
+          <p class="stage-sub" id="termsViewSub">اختر الفصل الدراسي لعرض المواد المتاحة</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-accent hidden" id="termsAdminAddBtn" data-action="open-subject-form-year">➕ إضافة مادة في هذه الفرقة</button>
+      </div>
+      <div class="terms-grid" id="termsGrid"></div>
+    </section>
+
+    <!-- ═══ المستوى 3: المواد الدراسية داخل الترم ═══ -->
+    <section id="subjectsView" class="view-stage hidden" aria-labelledby="subjectsViewHeading">
       <div class="section-head">
-        <h2 class="section-title" id="subjectsSectionHeading">📚 المواد الدراسية</h2>
+        <div class="section-title-group">
+          <h2 class="section-title" id="subjectsViewHeading">📚 المواد الدراسية</h2>
+          <span class="result-pill hidden" id="subjectsCountPill"></span>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-accent hidden" id="addSubjectInlineBtn" data-action="open-subject-form">➕ مادة جديدة</button>
-          <button type="button" class="btn btn-sm hidden" id="showAllSubjectsBtn" data-action="show-all-subjects">عرض كل المواد</button>
+          <button type="button" class="btn btn-sm btn-accent hidden" id="addSubjectInlineBtn" data-action="open-subject-form-current">➕ مادة جديدة هنا</button>
         </div>
       </div>
       <div class="subjects-grid" id="subjectsGrid"></div>
     </section>
 
-    <!-- قسم الملفات والمحتوى -->
-    <section id="itemsSection" aria-labelledby="itemsSectionTitle">
-      <div class="breadcrumb hidden" id="breadcrumbBar"></div>
+    <!-- ═══ المستوى 4أ: داخل المادة الدراسية — نظام الملفات والأفرع ═══ -->
+    <section id="foldersView" class="view-stage hidden" aria-labelledby="subjectHeroTitle">
+      <div id="subjectHeroBox"></div>
+      <div class="folders-section-label">📁 أقسام المادة الرئيسية</div>
+      <div class="folders-grid" id="coreFoldersGrid"></div>
+      <div class="folders-section-label">🧰 أفرع إضافية للمادة</div>
+      <div class="folders-grid extra-folders" id="extraFoldersGrid"></div>
+      <div id="subjectPinnedBox" class="pinned-strip hidden"></div>
+    </section>
 
+    <!-- ═══ المستوى 4ب: الملفات داخل قسم/فرع محدد (أو البحث / المفضلة / أحدث الكل) ═══ -->
+    <section id="itemsView" class="view-stage hidden" aria-labelledby="itemsSectionTitle">
       <div class="section-head">
         <div class="section-title-group">
-          <h2 class="section-title" id="itemsSectionTitle">🗂️ أحدث المحتوى والملخصات</h2>
+          <h2 class="section-title" id="itemsSectionTitle">🗂️ الملفات</h2>
           <span class="result-pill hidden" id="itemsCountPill"></span>
         </div>
-        <button type="button" class="btn btn-accent btn-sm hidden" id="addItemInlineBtn" data-action="open-item-form-current">📤 رفع / إضافة في هذه المادة</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent btn-sm hidden" id="addItemInlineBtn" data-action="open-item-form-current">📤 رفع / إضافة في هذا القسم</button>
+        </div>
       </div>
 
       <div class="controls-row">
-        <div class="filter-bar" id="typeFilters" role="tablist" aria-label="تصفية حسب النوع">
+        <div class="filter-bar" id="typeFilters" role="tablist" aria-label="التبديل بين أقسام المحتوى">
           <button type="button" class="chip active" role="tab" aria-selected="true" data-type="all">الكل</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="summary">📝 ملخصات</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="pdf">📕 PDF</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="video">🎬 فيديوهات</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="exam">📋 امتحانات</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="code">💻 أكواد</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="image">🖼️ صور</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" data-type="file">📎 ملفات</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="summary">📝 التلخيصات</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="video">🎬 فيديوهات الشرح</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="pdf">📕 ملفات PDF</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="exam">📋 الامتحانات السابقة</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="code">💻 الأكواد</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="image">🖼️ الصور والمخططات</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-type="file">📎 ملفات أخرى</button>
         </div>
 
         <div class="sort-wrap">
@@ -1820,7 +2578,7 @@
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="itemTagInput">وسم / فصل دراسي (اختياري)</label>
-              <input id="itemTagInput" class="form-control" maxlength="80" placeholder="مثال: ترم أول / ميدتيرم / محاضرة 2" />
+              <input id="itemTagInput" class="form-control" maxlength="80" placeholder="مثال: محاضرة 2 / ميدتيرم / شابتر 1" />
             </div>
             <div class="form-group" style="display:flex;align-items:flex-end;">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;padding-bottom:10px;">
@@ -1870,6 +2628,13 @@
           <button type="button" class="btn btn-primary btn-sm" data-action="open-subject-form">➕ إضافة مادة جديدة</button>
           <button type="button" class="btn btn-sm" id="seedDataBtn" data-action="seed-starter">🌱 استيراد المواد التجريبية لـ Firebase</button>
         </div>
+        <div class="mgr-filter-bar" id="mgrYearFilters" role="tablist" aria-label="تصفية المواد حسب الفرقة">
+          <button type="button" class="chip active" data-mgr-year="all">الكل</button>
+          <button type="button" class="chip" data-mgr-year="1">فرقة 1</button>
+          <button type="button" class="chip" data-mgr-year="2">فرقة 2</button>
+          <button type="button" class="chip" data-mgr-year="3">فرقة 3</button>
+          <button type="button" class="chip" data-mgr-year="4">فرقة 4</button>
+        </div>
         <div id="subjectManagerList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
       <div class="modal-footer">
@@ -1892,9 +2657,27 @@
             <label class="form-label" for="subNameInput">اسم المادة *</label>
             <input id="subNameInput" class="form-control" required maxlength="120" placeholder="مثال: الدوائر الإلكترونية والمكبرات" />
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subYearInput">الفرقة الدراسية *</label>
+              <select id="subYearInput" class="form-control" required>
+                <option value="1">الفرقة الأولى</option>
+                <option value="2">الفرقة الثانية</option>
+                <option value="3">الفرقة الثالثة</option>
+                <option value="4">الفرقة الرابعة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subTermInput">الترم الدراسي *</label>
+              <select id="subTermInput" class="form-control" required>
+                <option value="1">الترم الأول</option>
+                <option value="2">الترم الثاني</option>
+              </select>
+            </div>
+          </div>
           <div class="form-group">
-            <label class="form-label" for="subMetaInput">السنة / الترم / الكود</label>
-            <input id="subMetaInput" class="form-control" maxlength="120" placeholder="مثال: الفرقة الثانية • ترم أول" />
+            <label class="form-label" for="subMetaInput">معلومة إضافية / كود المادة (اختياري)</label>
+            <input id="subMetaInput" class="form-control" maxlength="120" placeholder="مثال: كود المادة أو اسم الدكتور أو المعمل" />
           </div>
           <div class="form-group">
             <label class="form-label" for="subDescInput">وصف مختصر</label>
@@ -1936,7 +2719,7 @@
         <ol>
           <li>من لوحة <strong>Firebase Console</strong> افتح مشروعك ← <strong>Storage</strong> واضغط <strong>Get started</strong> لتفعيله.</li>
           <li>افتح تبويب <strong>Rules</strong> في Storage، الصق القواعد الموجودة في <strong>الإعدادات والأمان</strong> هنا بالموقع، واضغط <strong>Publish</strong>.</li>
-          <li>ارجع للمكتبة، واضغط زر <strong>📤 رفع / إضافة</strong> الموجود مباشرة داخل أي بطاقة مادة!</li>
+          <li>ادخل على <strong>الفرقة ← الترم ← المادة</strong>، واضغط <strong>➕ إضافة هنا</strong> داخل أي قسم (التلخيصات، فيديوهات الشرح، ملفات PDF، الامتحانات السابقة...) ليُضبط القسم تلقائياً!</li>
           <li>اسحب ملف PDF أو فيديو أو صورة أو PowerPoint/Word/ZIP واتركه في مربع الرفع ثم اضغط <strong>حفظ ونشر</strong>.</li>
         </ol>
         <h3>2. استخدام روابط Google Drive وYouTube (مجاني بلا حدود)</h3>
@@ -2126,12 +2909,36 @@
       "assiut-library.firebasestorage.app"
     ]);
 
+    const YEARS_META = [
+      { id: 1, num: "01", label: "الفرقة الأولى",  short: "فرقة 1", icon: "🌱", color: "#0284c7", desc: "الأساسيات والمبادئ الأولى للهندسة الكهربائية والإلكترونية." },
+      { id: 2, num: "02", label: "الفرقة الثانية", short: "فرقة 2", icon: "⚡", color: "#0f4c81", desc: "الدوائر الإلكترونية، المتحكمات الدقيقة، القياسات ومعامل التخصص." },
+      { id: 3, num: "03", label: "الفرقة الثالثة", short: "فرقة 3", icon: "🛠️", color: "#0d9488", desc: "أنظمة التحكم، إلكترونيات القوى، الاتصالات والتطبيقات العملية." },
+      { id: 4, num: "04", label: "الفرقة الرابعة", short: "فرقة 4", icon: "🎓", color: "#b45309", desc: "المقررات المتقدمة، الأنظمة المتكاملة، ومشروعات التخرج." }
+    ];
+
+    const TERMS_META = [
+      { id: 1, label: "الترم الأول",  short: "ترم أول",  sub: "الفصل الدراسي الأول",  icon: "📘", color: "#0f4c81" },
+      { id: 2, label: "الترم الثاني", short: "ترم ثاني", sub: "الفصل الدراسي الثاني", icon: "📗", color: "#0d9488" }
+    ];
+
+    const FOLDERS_META = [
+      { key: "summary", group: "core",  title: "التلخيصات",         icon: "📝", color: "#2563eb", desc: "ملخصات مكتوبة وملاحظات وجداول سريعة للمذاكرة والمراجعة." },
+      { key: "video",   group: "core",  title: "فيديوهات الشرح",    icon: "🎬", color: "#0284c7", desc: "محاضرات وشروحات فيديو مدمجة من YouTube أو Google Drive أو MP4." },
+      { key: "pdf",     group: "core",  title: "ملفات PDF",         icon: "📕", color: "#dc2626", desc: "الملازم، المحاضرات، الكتب، والتقارير الجاهزة للعرض والتحميل." },
+      { key: "exam",    group: "core",  title: "الامتحانات السابقة", icon: "📋", color: "#d97706", desc: "نماذج ميدتيرم وفاينال والامتحانات السابقة وحلول المراجعات." },
+      { key: "code",    group: "extra", title: "الأكواد البرمجية",  icon: "💻", color: "#16a34a", desc: "أكواد Arduino و C++ و Python الجاهزة للنسخ والتجربة." },
+      { key: "image",   group: "extra", title: "الصور والمخططات",   icon: "🖼️", color: "#0d9488", desc: "مخططات الدوائر الكهربائية وتوصيلات البريدبورد والصور التوضيحية." },
+      { key: "file",    group: "extra", title: "ملفات أخرى",        icon: "📎", color: "#475569", desc: "عروض PowerPoint، ملفات Word و Excel، والملفات المضغوطة." }
+    ];
+
     /* ═══════════ المحتوى التمهيدي (بديل عند فراغ قاعدة البيانات فقط) ═══════════ */
     const STARTER_SUBJECTS = [
       {
         id: "sub-opamp",
         name: "الدوائر الإلكترونية والمكبرات",
-        meta: "الفرقة الثانية • أجهزة كهربائية وإلكترونية",
+        year: 2,
+        term: 1,
+        meta: "أجهزة كهربائية وإلكترونية",
         desc: "ملخصات مكبر العمليات (741 Op-Amp)، دوائر المقارن، ومكبر الوحدة (Unity-Gain Buffer).",
         icon: "🔌",
         color: "#0f4c81",
@@ -2140,7 +2947,9 @@
       {
         id: "sub-arduino",
         name: "المتحكمات الدقيقة والروبوتات",
-        meta: "الفرقة الثانية • Arduino & Sensors",
+        year: 2,
+        term: 1,
+        meta: "Arduino & Sensors",
         desc: "أكواد Arduino العملية، حساسات الموجات فوق الصوتية HC-SR04، ودرايفر المواتير L298N.",
         icon: "🤖",
         color: "#0d9488",
@@ -2149,7 +2958,9 @@
       {
         id: "sub-measure",
         name: "الأجهزة والقياسات الكهربائية",
-        meta: "الفرقة الثانية • معمل ومراجعات",
+        year: 2,
+        term: 1,
+        meta: "معمل ومراجعات",
         desc: "طرق القياس، الأخطاء النسبية، الأوسيلوسكوب، وتحويل إشارات التيار والجهد.",
         icon: "📏",
         color: "#0284c7",
@@ -2158,7 +2969,9 @@
       {
         id: "sub-power",
         name: "إلكترونيات القوى والتحكم",
-        meta: "الفرقة الثانية • Power Electronics",
+        year: 2,
+        term: 2,
+        meta: "Power Electronics",
         desc: "الموحدات المحكومة، الثايرستور، تحسين معامل القدرة، وأساسيات دوائر الحماية.",
         icon: "⚡",
         color: "#d97706",
@@ -2167,6 +2980,8 @@
       {
         id: "sub-exams",
         name: "بنك الامتحانات والمراجعات",
+        year: 2,
+        term: 2,
         meta: "ميدتيرم وفاينال وتقارير معامل",
         desc: "نماذج امتحانات السنوات السابقة والمراجعات النهائية لكل المواد.",
         icon: "📋",
@@ -2378,11 +3193,16 @@ void loop() {
         title: "مكتبة أسيوط التكنولوجية",
         subtitle: "كلية تكنولوجيا الصناعة والطاقة — قسم أجهزة كهربائية وإلكترونية",
         heroTitle: "مكتبة المواد والتلخيصات والامتحانات",
-        heroDesc: "تصفّح المواد الدراسية، اقرأ التلخيصات، افتح ملفات PDF وشاهد الفيديوهات التعليمية والأكواد مباشرة من داخل الموقع.",
+        heroDesc: "اختر فرقتك الدراسية ثم الترم والمادة لتصل مباشرة إلى التلخيصات، فيديوهات الشرح، ملفات PDF، الامتحانات السابقة والأكواد بكل تنظيم وهدوء.",
         announcement: "",
         contactUrl: ""
       },
+      viewYear: null,
+      viewTerm: null,
       selectedSubjectId: null,
+      viewFolder: null, // null = عرض مجلدات المادة | 'all' = كل ملفات المادة | أو مفتاح القسم مثل 'pdf'
+      showAllLatest: false,
+      mgrYearFilter: "all",
       selectedType: "all",
       sortBy: "newest",
       searchQuery: "",
@@ -2613,6 +3433,79 @@ void loop() {
 
     function canEditNow() {
       return state.isAdmin && !state.studentPreview;
+    }
+
+    function getYearMeta(yearId) {
+      return YEARS_META.find(y => y.id === Number(yearId)) || YEARS_META[1];
+    }
+
+    function getTermMeta(termId) {
+      return TERMS_META.find(t => t.id === Number(termId)) || TERMS_META[0];
+    }
+
+    function getFolderMeta(folderKey) {
+      return FOLDERS_META.find(f => f.key === folderKey) || null;
+    }
+
+    // استخراج الفرقة والترم مع توافق كامل مع المواد القديمة المحفوظة بدون حقول year/term
+    function getSubjectYearTerm(sub) {
+      const yNum = Number(sub?.year);
+      const tNum = Number(sub?.term);
+      const hasExplicitY = yNum >= 1 && yNum <= 4;
+      const hasExplicitT = tNum === 1 || tNum === 2;
+      if (hasExplicitY && hasExplicitT) {
+        return { year: yNum, term: tNum, inferred: false };
+      }
+      const txt = `${sub?.meta || ""} ${sub?.name || ""} ${sub?.desc || ""}`.toLowerCase();
+      let year = hasExplicitY ? yNum : null;
+      let term = hasExplicitT ? tNum : null;
+      if (!year) {
+        if (/الأولى|الاولى|أولى|اولى|فرقة\s*1|الفرقة\s*1|1st|year\s*1|lvl\s*1/.test(txt)) year = 1;
+        else if (/الثانية|الثانيه|ثانية|ثانيه|فرقة\s*2|الفرقة\s*2|2nd|year\s*2|lvl\s*2/.test(txt)) year = 2;
+        else if (/الثالثة|الثالثه|ثالثة|ثالثه|فرقة\s*3|الفرقة\s*3|3rd|year\s*3|lvl\s*3/.test(txt)) year = 3;
+        else if (/الرابعة|الرابعه|رابعة|رابعه|فرقة\s*4|الفرقة\s*4|4th|year\s*4|lvl\s*4/.test(txt)) year = 4;
+      }
+      if (!term) {
+        if (/ترم\s*ثان|الترم\s*الثان|فصل\s*ثان|الفصل\s*الثان|term\s*2|sem\s*2|semester\s*2/.test(txt)) term = 2;
+        else if (/ترم\s*أول|ترم\s*اول|الترم\s*الأول|الترم\s*الاول|فصل\s*أول|فصل\s*اول|term\s*1|sem\s*1|semester\s*1/.test(txt)) term = 1;
+      }
+      return { year: year || 2, term: term || 1, inferred: true };
+    }
+
+    function getSubjectsFor(year, term = null) {
+      return state.subjects.filter(s => {
+        const yt = getSubjectYearTerm(s);
+        if (yt.year !== Number(year)) return false;
+        if (term !== null && yt.term !== Number(term)) return false;
+        return true;
+      });
+    }
+
+    function getItemsForYear(year, term = null) {
+      const subIds = new Set(getSubjectsFor(year, term).map(s => s.id));
+      return state.items.filter(i => subIds.has(i.subjectId));
+    }
+
+    function getActiveViewMode() {
+      if (state.searchQuery.trim()) return "search";
+      if (state.showFavoritesOnly) return "favorites";
+      if (state.showAllLatest) return "all-latest";
+      if (state.selectedSubjectId && state.viewFolder) return "items";
+      if (state.selectedSubjectId) return "folders";
+      if (state.viewYear && state.viewTerm) return "subjects";
+      if (state.viewYear) return "terms";
+      return "years";
+    }
+
+    function scrollToViewTop() {
+      requestAnimationFrame(() => {
+        const mainEl = document.getElementById("mainContent");
+        if (!mainEl) return;
+        const rect = mainEl.getBoundingClientRect();
+        if (rect.top < 0 || window.scrollY > 180) {
+          mainEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
     }
 
     /* ═══════════ قياس ارتفاع شريط الأدمن والهيدر بدقة ═══════════ */
@@ -3003,8 +3896,21 @@ void loop() {
       const params = new URLSearchParams();
       if (state.currentViewerItemId) {
         params.set("item", state.currentViewerItemId);
+      }
+      if (state.showAllLatest) {
+        params.set("view", "latest");
       } else if (state.selectedSubjectId) {
+        const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
+        if (sub) {
+          const yt = getSubjectYearTerm(sub);
+          params.set("year", String(yt.year));
+          params.set("term", String(yt.term));
+        }
         params.set("subject", state.selectedSubjectId);
+        if (state.viewFolder) params.set("folder", state.viewFolder);
+      } else if (state.viewYear) {
+        params.set("year", String(state.viewYear));
+        if (state.viewTerm) params.set("term", String(state.viewTerm));
       }
       const nextHash = params.toString() ? `#${params.toString()}` : "";
       if (location.hash !== nextHash) {
@@ -3018,19 +3924,50 @@ void loop() {
 
     function applyDeepLinkFromHash() {
       const raw = location.hash.startsWith("#") ? location.hash.slice(1) : "";
-      if (!raw) return;
       const params = new URLSearchParams(raw);
       const itemId = params.get("item");
+      const viewParam = params.get("view");
       const subjectId = params.get("subject");
+      const folderParam = params.get("folder");
+      const yearNum = Number(params.get("year"));
+      const termNum = Number(params.get("term"));
+
+      state.showAllLatest = (viewParam === "latest");
+      state.showFavoritesOnly = false;
 
       if (subjectId && state.subjects.some(s => s.id === subjectId)) {
+        const sub = state.subjects.find(s => s.id === subjectId);
+        const yt = getSubjectYearTerm(sub);
+        state.viewYear = yt.year;
+        state.viewTerm = yt.term;
         state.selectedSubjectId = subjectId;
-        state.showFavoritesOnly = false;
-        renderAll();
-      } else if (!subjectId && state.selectedSubjectId && !itemId) {
+        state.viewFolder = (folderParam && (folderParam === "all" || TYPE_META[folderParam])) ? folderParam : null;
+        state.selectedType = (state.viewFolder && TYPE_META[state.viewFolder]) ? state.viewFolder : "all";
+      } else if (itemId && state.items.some(i => i.id === itemId)) {
+        const item = state.items.find(i => i.id === itemId);
+        const sub = state.subjects.find(s => s.id === item.subjectId);
+        if (sub) {
+          const yt = getSubjectYearTerm(sub);
+          state.viewYear = yt.year;
+          state.viewTerm = yt.term;
+          state.selectedSubjectId = sub.id;
+          state.viewFolder = TYPE_META[item.type] ? item.type : "all";
+          state.selectedType = TYPE_META[item.type] ? item.type : "all";
+        }
+      } else if (yearNum >= 1 && yearNum <= 4) {
+        state.viewYear = yearNum;
+        state.viewTerm = (termNum === 1 || termNum === 2) ? termNum : null;
         state.selectedSubjectId = null;
-        renderAll();
+        state.viewFolder = null;
+      } else if (!raw) {
+        state.viewYear = null;
+        state.viewTerm = null;
+        state.selectedSubjectId = null;
+        state.viewFolder = null;
+        state.showAllLatest = false;
       }
+
+      renderAll();
 
       if (itemId && state.items.some(i => i.id === itemId)) {
         openViewer(itemId, false);
@@ -3039,30 +3976,66 @@ void loop() {
       }
     }
 
-    /* ═══════════ رسم الواجهة ═══════════ */
+    /* ═══════════ رسم الواجهة الهرمية (4 فرق ← ترمين ← مواد ← أقسام المادة) ═══════════ */
     function renderAll() {
       applySiteSettings();
+      const mode = getActiveViewMode();
+      const heroEl = document.getElementById("heroSection");
+      heroEl.classList.toggle("hero-compact", mode !== "years");
+
       if (state.isLoading) {
+        showOnlyView("yearsView");
+        document.getElementById("pathBar").classList.add("hidden");
         renderSkeletons();
         return;
       }
+
       renderStats();
-      renderSubjects();
-      renderItems();
       updateFavBadge();
+      renderPathBar(mode);
+      showOnlyView(getSectionIdForMode(mode));
 
       const editable = canEditNow();
+      document.getElementById("yearsAdminAddBtn").classList.toggle("hidden", !editable);
+      document.getElementById("termsAdminAddBtn").classList.toggle("hidden", !editable);
       document.getElementById("addSubjectInlineBtn").classList.toggle("hidden", !editable);
-      document.getElementById("addItemInlineBtn").classList.toggle("hidden", !editable);
-      document.getElementById("showAllSubjectsBtn").classList.toggle("hidden", !state.selectedSubjectId);
+      document.getElementById("addItemInlineBtn").classList.toggle("hidden", !(editable && state.selectedSubjectId && mode === "items"));
+
+      if (mode === "years") {
+        renderYears();
+      } else if (mode === "terms") {
+        renderTerms();
+      } else if (mode === "subjects") {
+        renderSubjects();
+      } else if (mode === "folders") {
+        renderFoldersView();
+      } else {
+        renderItems(mode);
+      }
+      syncStickyHeights();
+    }
+
+    function getSectionIdForMode(mode) {
+      if (mode === "years") return "yearsView";
+      if (mode === "terms") return "termsView";
+      if (mode === "subjects") return "subjectsView";
+      if (mode === "folders") return "foldersView";
+      return "itemsView";
+    }
+
+    function showOnlyView(activeId) {
+      ["yearsView", "termsView", "subjectsView", "foldersView", "itemsView"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const show = (id === activeId);
+        el.classList.toggle("hidden", !show);
+      });
     }
 
     function renderSkeletons() {
-      const subGrid = document.getElementById("subjectsGrid");
-      const itemGrid = document.getElementById("itemsGrid");
-      const subCard = `<div class="skeleton-card"><div class="skel skel-icon"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>`;
-      subGrid.innerHTML = subCard.repeat(4);
-      itemGrid.innerHTML = subCard.repeat(3);
+      const grid = document.getElementById("yearsGrid");
+      const skelCard = `<div class="skeleton-card"><div class="skel skel-icon"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>`;
+      grid.innerHTML = skelCard.repeat(4);
     }
 
     function applySiteSettings() {
@@ -3101,21 +4074,173 @@ void loop() {
       document.getElementById("statExams").textContent = state.items.filter(i => i.type === "exam").length;
     }
 
-    function renderSubjects() {
-      const grid = document.getElementById("subjectsGrid");
-      const editable = canEditNow();
-      if (!state.subjects.length) {
-        grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><div>لا توجد مواد مضافة بعد.</div></div>`;
+    function renderPathBar(mode) {
+      const bar = document.getElementById("pathBar");
+      const trail = document.getElementById("pathTrail");
+      if (mode === "years") {
+        bar.classList.add("hidden");
+        trail.innerHTML = "";
         return;
       }
 
-      grid.innerHTML = state.subjects.map(sub => {
-        const count = state.items.filter(i => i.subjectId === sub.id).length;
-        const active = state.selectedSubjectId === sub.id ? " active" : "";
+      const parts = [`<button type="button" class="path-crumb" data-action="go-home">🏠 الرئيسية</button>`];
+      const sep = `<span class="path-sep" aria-hidden="true">‹</span>`;
+
+      if (mode === "search") {
+        parts.push(sep, `<span class="path-current">🔍 نتائج البحث: "${escapeHtml(state.searchQuery.trim())}"</span>`);
+      } else if (mode === "favorites") {
+        parts.push(sep, `<span class="path-current">❤️ المفضلة</span>`);
+      } else if (mode === "all-latest") {
+        parts.push(sep, `<span class="path-current">🗂️ أحدث الملفات</span>`);
+      } else {
+        if (state.viewYear) {
+          const ym = getYearMeta(state.viewYear);
+          if (mode === "terms") {
+            parts.push(sep, `<span class="path-current">${escapeHtml(ym.label)}</span>`);
+          } else {
+            parts.push(sep, `<button type="button" class="path-crumb" data-action="open-year" data-year="${ym.id}">${escapeHtml(ym.label)}</button>`);
+          }
+        }
+        if (state.viewTerm && mode !== "terms") {
+          const tm = getTermMeta(state.viewTerm);
+          if (mode === "subjects") {
+            parts.push(sep, `<span class="path-current">${escapeHtml(tm.label)}</span>`);
+          } else {
+            parts.push(sep, `<button type="button" class="path-crumb" data-action="open-term" data-year="${state.viewYear}" data-term="${tm.id}">${escapeHtml(tm.label)}</button>`);
+          }
+        }
+        if (state.selectedSubjectId) {
+          const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
+          const subName = sub?.name || "المادة";
+          if (mode === "folders") {
+            parts.push(sep, `<span class="path-current">${escapeHtml(sub?.icon || "📘")} ${renderBidiText(subName)}</span>`);
+          } else {
+            parts.push(sep, `<button type="button" class="path-crumb" data-action="open-subject" data-id="${escapeHtml(state.selectedSubjectId)}">${escapeHtml(sub?.icon || "📘")} ${renderBidiText(subName)}</button>`);
+          }
+        }
+        if (mode === "items" && state.viewFolder) {
+          if (state.viewFolder === "all") {
+            parts.push(sep, `<span class="path-current">🗂️ كل الملفات</span>`);
+          } else {
+            const fm = getFolderMeta(state.viewFolder);
+            parts.push(sep, `<span class="path-current">${escapeHtml(fm?.icon || "📁")} ${escapeHtml(fm?.title || "القسم")}</span>`);
+          }
+        }
+      }
+
+      trail.innerHTML = parts.join("");
+      bar.classList.remove("hidden");
+    }
+
+    function renderYears() {
+      const grid = document.getElementById("yearsGrid");
+      grid.innerHTML = YEARS_META.map(ym => {
+        const subs = getSubjectsFor(ym.id);
+        const items = getItemsForYear(ym.id);
+        return `
+          <article class="year-card" style="--year-color:${ym.color}" data-action="open-year" data-year="${ym.id}" role="button" tabindex="0" aria-label="${ym.label} — ${subs.length} مواد، ${items.length} ملف">
+            <div class="year-top">
+              <div class="year-badge-box" aria-hidden="true">
+                <span class="year-num">${ym.num}</span>
+                <span class="year-num-lbl">الفرقة</span>
+              </div>
+              <span class="year-emoji" aria-hidden="true">${ym.icon}</span>
+            </div>
+            <h3 class="year-title">${ym.label}</h3>
+            <p class="year-desc">${ym.desc}</p>
+            <div class="year-footer">
+              <div class="mini-stats">
+                <span class="mini-pill">📚 ${subs.length} مواد</span>
+                <span class="mini-pill">📄 ${items.length} ملف</span>
+                <span class="mini-pill">ترمين</span>
+              </div>
+              <span class="enter-pill">ادخل الفرقة ←</span>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderTerms() {
+      const ym = getYearMeta(state.viewYear);
+      document.getElementById("termsViewHeading").innerHTML = `${escapeHtml(ym.icon)} ${escapeHtml(ym.label)} — اختر الترم`;
+      document.getElementById("termsViewSub").textContent = "اختار الترم الأول أو الترم الثاني لعرض المواد الدراسية وأقسامها";
+      const editable = canEditNow();
+      const grid = document.getElementById("termsGrid");
+
+      grid.innerHTML = TERMS_META.map(tm => {
+        const subs = getSubjectsFor(ym.id, tm.id);
+        const items = getItemsForYear(ym.id, tm.id);
+        const previews = subs.slice(0, 3).map(s =>
+          `<span class="preview-chip">${escapeHtml(s.icon || "📘")} ${renderBidiText(s.name)}</span>`
+        ).join("");
+        const moreChip = subs.length > 3 ? `<span class="preview-chip">+${subs.length - 3} مواد أخرى</span>` : "";
+        const emptyHint = !subs.length ? `<span style="font-size:0.82rem;color:var(--text-soft);">لا توجد مواد مضافة بعد</span>` : "";
+        const adminBtn = editable ? `
+          <div class="card-admin-strip" data-stop-card="1">
+            <button type="button" class="btn btn-sm card-upload-btn" data-action="open-subject-form-term" data-year="${ym.id}" data-term="${tm.id}">➕ إضافة مادة لـ ${tm.label}</button>
+          </div>` : "";
+        return `
+          <article class="term-card" style="--term-color:${tm.color}" data-action="open-term" data-year="${ym.id}" data-term="${tm.id}" role="button" tabindex="0" aria-label="${ym.label} ${tm.label}">
+            <div class="term-head">
+              <div class="term-icon-box" aria-hidden="true">${tm.icon}</div>
+              <div>
+                <h3 class="term-title">${tm.label}</h3>
+                <p class="term-sub">${tm.sub} • ${ym.label}</p>
+              </div>
+            </div>
+            <div class="term-subjects-preview">
+              ${previews}${moreChip}${emptyHint}
+            </div>
+            <div class="term-footer">
+              <div class="mini-stats">
+                <span class="mini-pill">📚 ${subs.length} مواد</span>
+                <span class="mini-pill">📄 ${items.length} ملف</span>
+              </div>
+              <span class="enter-pill" style="color:${tm.color}">عرض المواد ←</span>
+            </div>
+            ${adminBtn}
+          </article>`;
+      }).join("");
+    }
+
+    function renderSubjects() {
+      const ym = getYearMeta(state.viewYear);
+      const tm = getTermMeta(state.viewTerm);
+      const list = getSubjectsFor(ym.id, tm.id);
+      document.getElementById("subjectsViewHeading").innerHTML = `📚 مواد ${escapeHtml(ym.label)} — ${escapeHtml(tm.label)}`;
+      const pill = document.getElementById("subjectsCountPill");
+      pill.textContent = `${list.length} مادة`;
+      pill.classList.remove("hidden");
+
+      const grid = document.getElementById("subjectsGrid");
+      const editable = canEditNow();
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📚</div>
+            <div style="font-weight:800;margin-bottom:4px;">لا توجد مواد مضافة في ${escapeHtml(ym.label)} — ${escapeHtml(tm.label)} حالياً</div>
+            <div style="font-size:0.86rem;">سيتم إضافة المواد والملخصات قريباً.</div>
+            <div class="empty-state-actions">
+              <button type="button" class="btn btn-sm" data-action="open-year" data-year="${ym.id}">→ العودة لاختيار الترم</button>
+              ${editable ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-subject-form-current">➕ إضافة أول مادة هنا</button>` : ""}
+            </div>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(sub => {
+        const subItems = state.items.filter(i => i.subjectId === sub.id);
         const accentColor = safeHexColor(sub.color, "#0f4c81");
         const safeId = escapeHtml(sub.id);
         const safeName = escapeHtml(sub.name);
-        // زر رفع الملفات وأزرار التعديل/الحذف تظهر فقط للأدمن المسجل (وليس في وضع المعاينة)
+
+        // تفصيلة سريعة لعدد العناصر داخل كل قسم رئيسي
+        const breakdown = ["summary", "video", "pdf", "exam"]
+          .map(k => ({ k, n: subItems.filter(i => i.type === k).length }))
+          .filter(x => x.n > 0)
+          .map(x => `<span class="sub-br-pill">${TYPE_META[x.k].icon} ${x.n}</span>`)
+          .join("");
+
         const adminBtns = editable ? `
           <div class="card-admin-strip" data-stop-card="1">
             <button type="button" class="btn btn-sm card-upload-btn" data-action="upload-for-subject" data-id="${safeId}" aria-label="رفع أو إضافة محتوى لمادة ${safeName}">📤 رفع / إضافة</button>
@@ -3123,28 +4248,126 @@ void loop() {
             <button type="button" class="btn btn-sm btn-danger" data-action="delete-subject" data-id="${safeId}" title="حذف المادة" aria-label="حذف مادة ${safeName}">🗑️</button>
           </div>` : "";
         return `
-          <article class="subject-card${active}" style="--card-accent:${accentColor}" data-action="select-subject" data-id="${safeId}" role="button" tabindex="0" aria-pressed="${state.selectedSubjectId === sub.id}">
+          <article class="subject-card" style="--card-accent:${accentColor}" data-action="open-subject" data-id="${safeId}" role="button" tabindex="0">
             <div class="subject-top">
               <div class="subject-icon" aria-hidden="true">${escapeHtml(sub.icon || "📘")}</div>
-              <span class="subject-count">${count} محتوى</span>
+              <span class="subject-count">${subItems.length} ملف</span>
             </div>
             <h3 class="subject-name">${renderBidiText(sub.name)}</h3>
             ${sub.meta ? `<p class="subject-meta">${renderBidiText(sub.meta)}</p>` : ""}
             ${sub.desc ? `<p class="subject-desc">${renderBidiText(sub.desc)}</p>` : ""}
+            ${breakdown ? `<div class="subject-mini-breakdown">${breakdown}</div>` : ""}
+            <div style="font-size:0.79rem;font-weight:800;color:var(--primary);margin-top:2px;">افتح أقسام المادة ←</div>
             ${adminBtns}
           </article>`;
       }).join("");
     }
 
-    function getFilteredItems() {
+    function renderFoldersView() {
+      const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
+      if (!sub) {
+        state.selectedSubjectId = null;
+        renderAll();
+        return;
+      }
+      const yt = getSubjectYearTerm(sub);
+      const ym = getYearMeta(yt.year);
+      const tm = getTermMeta(yt.term);
+      const subColor = safeHexColor(sub.color, "#0f4c81");
+      const subItems = state.items.filter(i => i.subjectId === sub.id);
+      const editable = canEditNow();
+      const safeSubId = escapeHtml(sub.id);
+
+      document.getElementById("subjectHeroBox").innerHTML = `
+        <div class="subject-hero" style="--sub-color:${subColor}">
+          <div class="subject-hero-main">
+            <div class="subject-hero-icon" aria-hidden="true">${escapeHtml(sub.icon || "📘")}</div>
+            <div class="subject-hero-info">
+              <span class="year-tag-pill">${escapeHtml(ym.label)} • ${escapeHtml(tm.label)}</span>
+              <h2 class="subject-hero-title" id="subjectHeroTitle">${renderBidiText(sub.name)}</h2>
+              ${sub.desc ? `<p class="subject-hero-desc">${renderBidiText(sub.desc)}</p>` : ""}
+              <div class="mini-stats">
+                <span class="mini-pill">📄 إجمالي: ${subItems.length}</span>
+                <span class="mini-pill">📝 تلخيصات: ${subItems.filter(i => i.type === "summary").length}</span>
+                <span class="mini-pill">🎬 فيديوهات: ${subItems.filter(i => i.type === "video").length}</span>
+                <span class="mini-pill">📕 PDF: ${subItems.filter(i => i.type === "pdf").length}</span>
+                <span class="mini-pill">📋 امتحانات: ${subItems.filter(i => i.type === "exam").length}</span>
+              </div>
+            </div>
+          </div>
+          <div class="subject-hero-actions">
+            <button type="button" class="btn btn-sm" data-action="open-folder" data-folder="all">🗂️ عرض كل الملفات</button>
+            ${editable ? `<button type="button" class="btn btn-accent btn-sm" data-action="upload-for-subject" data-id="${safeSubId}">📤 رفع / إضافة</button>` : ""}
+            ${editable ? `<button type="button" class="btn btn-sm" data-action="edit-subject" data-id="${safeSubId}" title="تعديل المادة" aria-label="تعديل المادة">✏️</button>` : ""}
+          </div>
+        </div>`;
+
+      const buildFolderCard = (fm) => {
+        const count = subItems.filter(i => i.type === fm.key).length;
+        const emptyCls = count === 0 ? " is-empty" : "";
+        const adminRow = editable ? `
+          <div class="folder-admin-row" data-stop-card="1">
+            <button type="button" class="btn btn-sm card-upload-btn" style="flex:1;" data-action="add-in-folder" data-id="${safeSubId}" data-folder="${fm.key}">➕ إضافة في ${fm.title}</button>
+          </div>` : "";
+        return `
+          <article class="folder-card${emptyCls}" style="--folder-color:${fm.color}" data-action="open-folder" data-folder="${fm.key}" role="button" tabindex="0" aria-label="${fm.title} — ${count} عنصر">
+            <div class="folder-top">
+              <div class="folder-icon-tile" aria-hidden="true">${fm.icon}</div>
+              <span class="folder-count-pill">${count === 0 ? "فارغ حالياً" : `${count} ${count === 1 ? "عنصر" : "عناصر"}`}</span>
+            </div>
+            <h3 class="folder-title">${fm.title}</h3>
+            <p class="folder-desc">${fm.desc}</p>
+            <div class="folder-footer">
+              <span>${count > 0 ? "تصفّح الملفات" : "فتح القسم"}</span>
+              <span aria-hidden="true">←</span>
+            </div>
+            ${adminRow}
+          </article>`;
+      };
+
+      document.getElementById("coreFoldersGrid").innerHTML = FOLDERS_META.filter(f => f.group === "core").map(buildFolderCard).join("");
+      document.getElementById("extraFoldersGrid").innerHTML = FOLDERS_META.filter(f => f.group === "extra").map(buildFolderCard).join("");
+
+      const pinned = subItems
+        .filter(i => i.pinned)
+        .sort((a, b) => getItemTimestamp(b) - getItemTimestamp(a))
+        .slice(0, 5);
+      const pinnedBox = document.getElementById("subjectPinnedBox");
+      if (pinned.length) {
+        pinnedBox.innerHTML = `
+          <h3 class="pinned-strip-title">📌 ملفات مثبّتة في هذه المادة</h3>
+          <div class="pinned-list">
+            ${pinned.map(it => {
+              const meta = TYPE_META[it.type] || TYPE_META.file;
+              return `
+                <button type="button" class="pinned-row" data-action="open-viewer" data-id="${escapeHtml(it.id)}">
+                  <span class="pinned-row-main">
+                    <span aria-hidden="true">${meta.icon}</span>
+                    <span class="pinned-row-title">${renderBidiText(it.title)}</span>
+                  </span>
+                  <span class="type-badge ${meta.cls}">${meta.label}</span>
+                </button>`;
+            }).join("")}
+          </div>`;
+        pinnedBox.classList.remove("hidden");
+      } else {
+        pinnedBox.classList.add("hidden");
+      }
+    }
+
+    function getFilteredItems(mode) {
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = state.items.filter(item => {
-        if (state.showFavoritesOnly && !state.favorites.has(item.id)) return false;
-        if (state.selectedSubjectId && item.subjectId !== state.selectedSubjectId) return false;
+        if (mode === "favorites" && !state.favorites.has(item.id)) return false;
+        if (mode === "items" && state.selectedSubjectId && item.subjectId !== state.selectedSubjectId) return false;
         if (state.selectedType !== "all" && item.type !== state.selectedType) return false;
         if (q) {
           const sub = state.subjects.find(s => s.id === item.subjectId);
-          const hay = [item.title, item.desc, item.tag, item.content, item.fileName, sub?.name].join(" ").toLowerCase();
+          const yt = sub ? getSubjectYearTerm(sub) : null;
+          const hay = [
+            item.title, item.desc, item.tag, item.content, item.fileName,
+            sub?.name, yt ? getYearMeta(yt.year).label : "", yt ? getTermMeta(yt.term).label : ""
+          ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3158,24 +4381,26 @@ void loop() {
       });
     }
 
-    function renderItems() {
+    function renderItems(mode = getActiveViewMode()) {
       const grid = document.getElementById("itemsGrid");
       const titleEl = document.getElementById("itemsSectionTitle");
       const countPill = document.getElementById("itemsCountPill");
-      const bc = document.getElementById("breadcrumbBar");
+      const isGlobal = (mode === "search" || mode === "favorites" || mode === "all-latest");
 
-      if (state.showFavoritesOnly) {
+      if (mode === "favorites") {
         titleEl.textContent = "❤️ المفضلة المحفوظة على جهازك";
-        bc.classList.remove("hidden");
-        bc.innerHTML = `<button type="button" data-action="reset-filters">الرئيسية</button> / <span>المفضلة</span>`;
-      } else if (state.selectedSubjectId) {
-        const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
-        titleEl.innerHTML = `${escapeHtml(sub?.icon || "📘")} ${renderBidiText(sub?.name || "محتوى المادة")}`;
-        bc.classList.remove("hidden");
-        bc.innerHTML = `<button type="button" data-action="show-all-subjects">كل المواد</button> / <span>${renderBidiText(sub?.name || "")}</span>`;
+      } else if (mode === "search") {
+        titleEl.textContent = `🔍 نتائج البحث عن "${state.searchQuery.trim()}"`;
+      } else if (mode === "all-latest") {
+        titleEl.textContent = "🗂️ أحدث الملفات في المكتبة";
       } else {
-        titleEl.textContent = state.searchQuery ? `🔍 نتائج البحث عن "${state.searchQuery}"` : "🗂️ أحدث المحتوى والملخصات";
-        bc.classList.add("hidden");
+        const sub = state.subjects.find(s => s.id === state.selectedSubjectId);
+        const fm = state.viewFolder && state.viewFolder !== "all" ? getFolderMeta(state.viewFolder) : null;
+        if (fm) {
+          titleEl.innerHTML = `${escapeHtml(fm.icon)} ${escapeHtml(fm.title)} — ${renderBidiText(sub?.name || "")}`;
+        } else {
+          titleEl.innerHTML = `🗂️ كل ملفات ${renderBidiText(sub?.name || "المادة")}`;
+        }
       }
 
       document.querySelectorAll("#typeFilters .chip").forEach(btn => {
@@ -3184,22 +4409,22 @@ void loop() {
         btn.setAttribute("aria-selected", String(isActive));
       });
 
-      const list = getFilteredItems();
+      const list = getFilteredItems(mode);
       countPill.textContent = `${list.length} عنصر`;
       countPill.classList.remove("hidden");
 
       if (!list.length) {
-        const canUploadHere = canEditNow() && state.selectedSubjectId;
+        const canUploadHere = canEditNow() && state.selectedSubjectId && mode === "items";
+        const activeFm = state.selectedType !== "all" ? getFolderMeta(state.selectedType) : null;
         grid.innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon">${state.showFavoritesOnly ? "💔" : "🔎"}</div>
-            <div style="font-weight:800;margin-bottom:4px;">${state.showFavoritesOnly ? "لم تحفظ أي عناصر في المفضلة بعد" : "لا يوجد محتوى يطابق اختيارك حالياً"}</div>
-            <div style="font-size:0.86rem;">${state.showFavoritesOnly ? "اضغط أيقونة القلب على أي ملخص أو ملف لحفظه والرجوع له بسرعة." : "جرّب تغيير نوع المحتوى أو مسح كلمة البحث."}</div>
+            <div class="empty-icon">${mode === "favorites" ? "💔" : (activeFm?.icon || "🔎")}</div>
+            <div style="font-weight:800;margin-bottom:4px;">${mode === "favorites" ? "لم تحفظ أي عناصر في المفضلة بعد" : (activeFm ? `لا يوجد محتوى في قسم "${activeFm.title}" حالياً` : "لا يوجد محتوى يطابق اختيارك حالياً")}</div>
+            <div style="font-size:0.86rem;">${mode === "favorites" ? "اضغط أيقونة القلب على أي ملخص أو ملف لحفظه والرجوع له بسرعة." : "جرّب التبديل إلى قسم آخر أو الرجوع لأقسام المادة."}</div>
             <div class="empty-state-actions">
-              ${(state.searchQuery || state.selectedType !== "all" || state.selectedSubjectId || state.showFavoritesOnly)
-                ? `<button type="button" class="btn btn-sm" data-action="reset-filters">إظهار كل المحتوى</button>` : ""}
-              ${canUploadHere
-                ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-item-form-current">📤 رفع ملف في هذه المادة</button>` : ""}
+              ${!isGlobal && state.selectedSubjectId ? `<button type="button" class="btn btn-sm" data-action="open-subject" data-id="${escapeHtml(state.selectedSubjectId)}">→ العودة لأقسام المادة</button>` : ""}
+              ${(mode === "search" || mode === "favorites") ? `<button type="button" class="btn btn-sm" data-action="go-back">→ رجوع</button>` : ""}
+              ${canUploadHere ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-item-form-current">📤 رفع / إضافة في هذا القسم</button>` : ""}
             </div>
           </div>`;
         return;
@@ -3209,6 +4434,7 @@ void loop() {
       grid.innerHTML = list.map(item => {
         const meta = TYPE_META[item.type] || TYPE_META.summary;
         const sub = state.subjects.find(s => s.id === item.subjectId);
+        const yt = sub ? getSubjectYearTerm(sub) : null;
         const isFav = state.favorites.has(item.id);
         const dateStr = formatDate(item.createdAt);
         const safeId = escapeHtml(item.id);
@@ -3217,20 +4443,26 @@ void loop() {
           <button type="button" class="btn btn-sm" data-action="edit-item" data-id="${safeId}" title="تعديل المحتوى" aria-label="تعديل ${safeTitle}">✏️</button>
           <button type="button" class="btn btn-sm btn-danger" data-action="delete-item" data-id="${safeId}" title="حذف المحتوى" aria-label="حذف ${safeTitle}">🗑️</button>` : "";
         const fileBadge = item.fileSize ? `<span class="item-file-chip">📎 ${escapeHtml(formatBytes(item.fileSize))}</span>` : "";
+        const pathBadge = isGlobal && sub && yt
+          ? `<span class="item-path-badge">${escapeHtml(getYearMeta(yt.year).short)} • ${escapeHtml(getTermMeta(yt.term).short)}</span>`
+          : "";
         return `
           <article class="item-card">
             <div class="item-badges">
               <span class="type-badge ${meta.cls}">${meta.icon} ${meta.label}</span>
-              ${item.pinned ? `<span class="pin-badge">📌 مثبت</span>` : ""}
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${pathBadge}
+                ${item.pinned ? `<span class="pin-badge">📌 مثبت</span>` : ""}
+              </div>
             </div>
             <h3 class="item-title">
               <button type="button" class="item-title-btn" data-action="open-viewer" data-id="${safeId}">${renderBidiText(item.title)}</button>
             </h3>
             <p class="item-desc">${renderBidiText(item.desc || "")}</p>
             <div class="item-meta">
-              ${sub ? `<span>${escapeHtml(sub.icon || "📘")} ${renderBidiText(sub.name)}</span>` : ""}
-              ${item.tag ? `<span>• ${renderBidiText(item.tag)}</span>` : ""}
-              ${dateStr ? `<span>• ${escapeHtml(dateStr)}</span>` : ""}
+              ${sub && isGlobal ? `<span>${escapeHtml(sub.icon || "📘")} ${renderBidiText(sub.name)}</span>` : ""}
+              ${item.tag ? `<span>${isGlobal && sub ? "• " : ""}${renderBidiText(item.tag)}</span>` : ""}
+              ${dateStr ? `<span>${(item.tag || (isGlobal && sub)) ? "• " : ""}${escapeHtml(dateStr)}</span>` : ""}
               ${fileBadge}
             </div>
             <div class="item-footer">
@@ -3251,52 +4483,174 @@ void loop() {
       badge.classList.toggle("hidden", n === 0);
     }
 
-    /* ═══════════ تفاعلات الطالب ═══════════ */
-    function selectSubject(id) {
+    /* ═══════════ تفاعلات الطالب والتنقل بين المستويات ═══════════ */
+    function goHome() {
+      state.viewYear = null;
+      state.viewTerm = null;
+      state.selectedSubjectId = null;
+      state.viewFolder = null;
+      state.selectedType = "all";
       state.showFavoritesOnly = false;
-      state.selectedSubjectId = (id && state.selectedSubjectId === id) ? null : id;
+      state.showAllLatest = false;
+      clearSearch(false);
       renderAll();
       updateHashState();
-      if (state.selectedSubjectId) {
-        document.getElementById("itemsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openYear(year) {
+      const y = Number(year);
+      if (y < 1 || y > 4) return;
+      state.viewYear = y;
+      state.viewTerm = null;
+      state.selectedSubjectId = null;
+      state.viewFolder = null;
+      state.selectedType = "all";
+      state.showFavoritesOnly = false;
+      state.showAllLatest = false;
+      clearSearch(false);
+      renderAll();
+      updateHashState();
+      scrollToViewTop();
+    }
+
+    function openTerm(year, term) {
+      const y = Number(year);
+      const t = Number(term);
+      if (y < 1 || y > 4 || (t !== 1 && t !== 2)) return;
+      state.viewYear = y;
+      state.viewTerm = t;
+      state.selectedSubjectId = null;
+      state.viewFolder = null;
+      state.selectedType = "all";
+      state.showFavoritesOnly = false;
+      state.showAllLatest = false;
+      clearSearch(false);
+      renderAll();
+      updateHashState();
+      scrollToViewTop();
+    }
+
+    function openSubject(id) {
+      const sub = state.subjects.find(s => s.id === id);
+      if (!sub) return;
+      const yt = getSubjectYearTerm(sub);
+      state.viewYear = yt.year;
+      state.viewTerm = yt.term;
+      state.selectedSubjectId = id;
+      state.viewFolder = null;
+      state.selectedType = "all";
+      state.showFavoritesOnly = false;
+      state.showAllLatest = false;
+      clearSearch(false);
+      renderAll();
+      updateHashState();
+      scrollToViewTop();
+    }
+
+    function openFolder(folderKey) {
+      if (!state.selectedSubjectId) return;
+      const key = (folderKey && TYPE_META[folderKey]) ? folderKey : "all";
+      state.viewFolder = key;
+      state.selectedType = key;
+      state.showFavoritesOnly = false;
+      state.showAllLatest = false;
+      renderAll();
+      updateHashState();
+      scrollToViewTop();
+    }
+
+    function openAllLatest() {
+      state.showAllLatest = true;
+      state.showFavoritesOnly = false;
+      state.selectedType = "all";
+      clearSearch(false);
+      renderAll();
+      updateHashState();
+      scrollToViewTop();
+    }
+
+    function goBackOneLevel() {
+      if (state.searchQuery.trim()) {
+        clearSearch(true);
+        return;
       }
+      if (state.showFavoritesOnly) {
+        state.showFavoritesOnly = false;
+        renderAll();
+        return;
+      }
+      if (state.showAllLatest) {
+        state.showAllLatest = false;
+        renderAll();
+        updateHashState();
+        return;
+      }
+      if (state.selectedSubjectId && state.viewFolder) {
+        state.viewFolder = null;
+        state.selectedType = "all";
+        renderAll();
+        updateHashState();
+        scrollToViewTop();
+        return;
+      }
+      if (state.selectedSubjectId) {
+        state.selectedSubjectId = null;
+        state.viewFolder = null;
+        renderAll();
+        updateHashState();
+        scrollToViewTop();
+        return;
+      }
+      if (state.viewTerm) {
+        state.viewTerm = null;
+        renderAll();
+        updateHashState();
+        scrollToViewTop();
+        return;
+      }
+      goHome();
     }
 
     function setTypeFilter(type) {
       state.selectedType = type;
-      renderItems();
+      const mode = getActiveViewMode();
+      if (mode === "items") {
+        state.viewFolder = type;
+        updateHashState();
+      }
+      renderItems(mode);
     }
 
     function handleSearch(val) {
       state.searchQuery = val;
       document.getElementById("searchClearBtn").classList.toggle("hidden", !val);
-      renderItems();
+      if (val.trim()) {
+        state.selectedType = "all";
+      }
+      renderAll();
     }
 
-    function clearSearch() {
+    function clearSearch(shouldRender = true) {
       state.searchQuery = "";
       document.getElementById("searchInput").value = "";
       document.getElementById("searchClearBtn").classList.add("hidden");
-      renderItems();
+      if (shouldRender) renderAll();
     }
 
     function toggleFavoritesView() {
       state.showFavoritesOnly = !state.showFavoritesOnly;
-      state.selectedSubjectId = null;
+      state.showAllLatest = false;
+      state.selectedType = "all";
+      if (state.showFavoritesOnly) clearSearch(false);
       renderAll();
-      document.getElementById("itemsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToViewTop();
     }
 
     function resetFilters() {
-      state.selectedSubjectId = null;
-      state.selectedType = "all";
-      state.showFavoritesOnly = false;
       state.sortBy = "newest";
       document.getElementById("sortSelect").value = "newest";
-      clearSearch();
-      renderAll();
-      updateHashState();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      goHome();
     }
 
     function toggleFavorite(id) {
@@ -3308,7 +4662,10 @@ void loop() {
         showToast("تم الحفظ في المفضلة ❤️");
       }
       saveFavorites();
-      renderItems();
+      const mode = getActiveViewMode();
+      if (mode === "items" || mode === "search" || mode === "favorites" || mode === "all-latest") {
+        renderItems(mode);
+      }
       if (state.currentViewerItemId === id) updateViewerFavBtn();
     }
 
@@ -3325,12 +4682,14 @@ void loop() {
       state.currentViewerItemId = id;
       const meta = TYPE_META[item.type] || TYPE_META.summary;
       const sub = state.subjects.find(s => s.id === item.subjectId);
+      const yt = sub ? getSubjectYearTerm(sub) : null;
 
       document.getElementById("viewerTitle").innerHTML = `${meta.icon} <span>${renderBidiText(item.title)}</span>`;
 
       let html = `
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
           <span class="type-badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+          ${yt ? `<span class="year-tag-pill">${escapeHtml(getYearMeta(yt.year).label)} • ${escapeHtml(getTermMeta(yt.term).label)}</span>` : ""}
           ${sub ? `<span class="subject-count">${escapeHtml(sub.icon || "📘")} ${renderBidiText(sub.name)}</span>` : ""}
           ${item.tag ? `<span class="subject-count">${renderBidiText(item.tag)}</span>` : ""}
           ${item.fileSize ? `<span class="subject-count">📎 ${escapeHtml(formatBytes(item.fileSize))}</span>` : ""}
@@ -3900,7 +5259,7 @@ void loop() {
       }
 
       const sel = document.getElementById("itemSubjectInput");
-      sel.innerHTML = state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon || "📘")} ${escapeHtml(s.name)}</option>`).join("");
+      sel.innerHTML = state.subjects.map(s => { const yt = getSubjectYearTerm(s); return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon || "📘")} ${escapeHtml(s.name)} (${escapeHtml(getYearMeta(yt.year).short)} - ${escapeHtml(getTermMeta(yt.term).short)})</option>`; }).join("");
 
       document.getElementById("itemForm").reset();
       document.getElementById("itemFormErrorBox").innerHTML = "";
@@ -4139,26 +5498,43 @@ void loop() {
 
     function openSubjectManager() {
       if (!canEditNow()) return;
-      const list = document.getElementById("subjectManagerList");
-      list.innerHTML = state.subjects.map(s => {
-        const safeId = escapeHtml(s.id);
-        const count = state.items.filter(i => i.subjectId === s.id).length;
-        return `
-        <div class="sub-mgr-row">
-          <div class="sub-mgr-info">
-            <span style="font-size:1.3rem;" aria-hidden="true">${escapeHtml(s.icon || "📘")}</span>
-            <div style="min-width:0;">
-              <div style="font-weight:800;font-size:0.94rem;">${renderBidiText(s.name)}</div>
-              <div style="font-size:0.76rem;color:var(--text-soft);">${count} محتوى • ترتيب: ${Number(s.order ?? 1)}</div>
+      document.querySelectorAll("#mgrYearFilters .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mgrYear === String(state.mgrYearFilter));
+      });
+      const listEl = document.getElementById("subjectManagerList");
+      const filtered = state.subjects.filter(s => {
+        if (state.mgrYearFilter === "all") return true;
+        return getSubjectYearTerm(s).year === Number(state.mgrYearFilter);
+      });
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="alert alert-info" style="margin:0;text-align:center;">لا توجد مواد في هذه التصفية حالياً. اضغط <strong>➕ إضافة مادة جديدة</strong>.</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(s => {
+          const safeId = escapeHtml(s.id);
+          const count = state.items.filter(i => i.subjectId === s.id).length;
+          const yt = getSubjectYearTerm(s);
+          const tagCls = yt.inferred ? "year-tag-pill inferred" : "year-tag-pill";
+          const tagTxt = `${getYearMeta(yt.year).short} • ${getTermMeta(yt.term).short}${yt.inferred ? " (تلقائي)" : ""}`;
+          return `
+          <div class="sub-mgr-row">
+            <div class="sub-mgr-info">
+              <span style="font-size:1.3rem;" aria-hidden="true">${escapeHtml(s.icon || "📘")}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;font-size:0.94rem;">${renderBidiText(s.name)}</div>
+                <div style="font-size:0.75rem;color:var(--text-soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                  <span class="${tagCls}">${escapeHtml(tagTxt)}</span>
+                  <span>${count} محتوى • ترتيب: ${Number(s.order ?? 1)}</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="sub-mgr-actions">
-            <button type="button" class="btn btn-sm btn-accent" data-action="upload-for-subject" data-id="${safeId}" title="رفع ملف لهذه المادة">📤 رفع</button>
-            <button type="button" class="btn btn-sm" data-action="edit-subject" data-id="${safeId}" title="تعديل" aria-label="تعديل مادة ${escapeHtml(s.name)}">✏️</button>
-            <button type="button" class="btn btn-sm btn-danger" data-action="delete-subject" data-id="${safeId}" title="حذف" aria-label="حذف مادة ${escapeHtml(s.name)}">🗑️</button>
-          </div>
-        </div>`;
-      }).join("");
+            <div class="sub-mgr-actions">
+              <button type="button" class="btn btn-sm btn-accent" data-action="upload-for-subject" data-id="${safeId}" title="رفع ملف لهذه المادة">📤 رفع</button>
+              <button type="button" class="btn btn-sm" data-action="edit-subject" data-id="${safeId}" title="تعديل" aria-label="تعديل مادة ${escapeHtml(s.name)}">✏️</button>
+              <button type="button" class="btn btn-sm btn-danger" data-action="delete-subject" data-id="${safeId}" title="حذف" aria-label="حذف مادة ${escapeHtml(s.name)}">🗑️</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
       openModal("subjectManagerModal");
     }
 
@@ -4169,7 +5545,7 @@ void loop() {
         <button type="button" class="swatch${c === sel ? " selected" : ""}" style="background:${c};" data-color="${c}" aria-label="اختيار اللون ${c}" aria-pressed="${c === sel}"></button>`).join("");
     }
 
-    function openSubjectForm(editId = null) {
+    function openSubjectForm(editId = null, presetYear = null, presetTerm = null) {
       if (!canEditNow()) return;
       document.getElementById("subjectForm").reset();
       document.getElementById("editSubjectId").value = editId || "";
@@ -4177,16 +5553,23 @@ void loop() {
       if (editId) {
         const s = state.subjects.find(x => x.id === editId);
         if (!s) return;
+        const yt = getSubjectYearTerm(s);
         document.getElementById("subjectFormTitle").textContent = "✏️ تعديل المادة";
         document.getElementById("subNameInput").value = s.name || "";
+        document.getElementById("subYearInput").value = String(yt.year);
+        document.getElementById("subTermInput").value = String(yt.term);
         document.getElementById("subMetaInput").value = s.meta || "";
         document.getElementById("subDescInput").value = s.desc || "";
         document.getElementById("subIconInput").value = s.icon || "📘";
         document.getElementById("subOrderInput").value = s.order ?? 1;
         color = safeHexColor(s.color, COLOR_PRESETS[0]);
       } else {
+        const yVal = Number(presetYear || state.viewYear || 2);
+        const tVal = Number(presetTerm || state.viewTerm || 1);
         document.getElementById("subjectFormTitle").textContent = "➕ إضافة مادة جديدة";
-        document.getElementById("subOrderInput").value = state.subjects.length + 1;
+        document.getElementById("subYearInput").value = String((yVal >= 1 && yVal <= 4) ? yVal : 2);
+        document.getElementById("subTermInput").value = String((tVal === 1 || tVal === 2) ? tVal : 1);
+        document.getElementById("subOrderInput").value = getSubjectsFor(yVal, tVal).length + 1;
       }
       document.getElementById("subColorInput").value = color;
       renderColorSwatches(color);
@@ -4197,8 +5580,12 @@ void loop() {
       e.preventDefault();
       if (!state.firebaseReady || !state.isAdmin) return;
       const id = document.getElementById("editSubjectId").value;
+      const year = Number(document.getElementById("subYearInput").value || 2);
+      const term = Number(document.getElementById("subTermInput").value || 1);
       const data = {
         name: document.getElementById("subNameInput").value.trim(),
+        year: (year >= 1 && year <= 4) ? year : 2,
+        term: (term === 1 || term === 2) ? term : 1,
         meta: document.getElementById("subMetaInput").value.trim(),
         desc: document.getElementById("subDescInput").value.trim(),
         icon: document.getElementById("subIconInput").value.trim() || "📘",
@@ -4209,10 +5596,10 @@ void loop() {
       try {
         if (id) {
           await state.fb.setDoc(state.fb.doc(state.db, "subjects", id), data, { merge: true });
-          showToast("تم تحديث المادة");
+          showToast(`تم تحديث المادة (${getYearMeta(data.year).short} • ${getTermMeta(data.term).short})`);
         } else {
           await state.fb.addDoc(state.fb.collection(state.db, "subjects"), data);
-          showToast("تمت إضافة المادة الجديدة");
+          showToast(`تمت إضافة المادة في ${getYearMeta(data.year).label} — ${getTermMeta(data.term).label}`);
         }
         closeModal("subjectFormModal");
         await loadPublicData();
@@ -4235,9 +5622,13 @@ void loop() {
         await batch.commit();
 
         await Promise.all(itemsToDel.map(i => i.filePath ? deleteStoredFileQuietly(i.filePath) : Promise.resolve()));
-        if (state.selectedSubjectId === id) state.selectedSubjectId = null;
+        if (state.selectedSubjectId === id) {
+          state.selectedSubjectId = null;
+          state.viewFolder = null;
+        }
         showToast("تم حذف المادة بنجاح");
         await loadPublicData();
+        updateHashState();
         if (!document.getElementById("subjectManagerModal").classList.contains("hidden")) openSubjectManager();
       } catch (err) {
         showToast("تعذّر حذف المادة (" + (err.code || "") + ")", true);
@@ -4278,6 +5669,8 @@ service cloud.firestore {
     function isValidSubject() {
       let d = request.resource.data;
       return d.name is string && d.name.size() > 0 && d.name.size() <= 140
+        && (!('year' in d) || (d.year is int && d.year >= 1 && d.year <= 4))
+        && (!('term' in d) || (d.term is int && d.term in [1, 2]))
         && (!('desc' in d) || (d.desc is string && d.desc.size() <= 400))
         && (!('meta' in d) || (d.meta is string && d.meta.size() <= 140));
     }
@@ -4458,6 +5851,13 @@ service firebase.storage {
           return;
         }
 
+        const mgrYearChip = e.target.closest("#mgrYearFilters .chip[data-mgr-year]");
+        if (mgrYearChip) {
+          state.mgrYearFilter = mgrYearChip.dataset.mgrYear;
+          openSubjectManager();
+          return;
+        }
+
         const typeChip = e.target.closest("#typeFilters .chip[data-type]");
         if (typeChip) {
           setTypeFilter(typeChip.dataset.type);
@@ -4488,13 +5888,18 @@ service firebase.storage {
         const action = actionEl.dataset.action;
         const id = actionEl.dataset.id || null;
 
-        if (e.target.closest("[data-stop-card]") && action === "select-subject") return;
+        if (e.target.closest("[data-stop-card]") && ["open-year", "open-term", "open-subject", "open-folder"].includes(action)) return;
 
         switch (action) {
           case "reset-filters":        resetFilters(); break;
-          case "show-all-subjects":    selectSubject(null); break;
-          case "select-subject":       if (id) selectSubject(id); break;
-          case "clear-search":         clearSearch(); break;
+          case "go-home":              goHome(); break;
+          case "go-back":              goBackOneLevel(); break;
+          case "open-all-latest":      openAllLatest(); break;
+          case "open-year":            openYear(actionEl.dataset.year); break;
+          case "open-term":            openTerm(actionEl.dataset.year, actionEl.dataset.term); break;
+          case "open-subject":         if (id) openSubject(id); break;
+          case "open-folder":          openFolder(actionEl.dataset.folder); break;
+          case "clear-search":         clearSearch(true); break;
           case "toggle-favorites":     toggleFavoritesView(); break;
           case "toggle-theme":         toggleTheme(); break;
           case "hide-announcement":    document.getElementById("announcementBar").classList.add("hidden"); break;
@@ -4502,14 +5907,26 @@ service firebase.storage {
           case "sign-out":             adminSignOut(); break;
           case "toggle-preview":       toggleStudentPreview(); break;
           case "open-subject-manager": openSubjectManager(); break;
-          case "open-subject-form":    openSubjectForm(null); break;
+          case "open-subject-form":    openSubjectForm(null, state.viewYear, state.viewTerm); break;
+          case "open-subject-form-year": openSubjectForm(null, state.viewYear, 1); break;
+          case "open-subject-form-term": openSubjectForm(null, actionEl.dataset.year, actionEl.dataset.term); break;
+          case "open-subject-form-current": openSubjectForm(null, state.viewYear, state.viewTerm); break;
           case "edit-subject":         if (id) openSubjectForm(id); break;
           case "delete-subject":       if (id) deleteSubject(id); break;
           case "seed-starter":         seedStarterData(); break;
           case "open-item-form":       openItemForm({ defaultType: "pdf", defaultSource: "upload" }); break;
-          case "open-item-form-current":
-            openItemForm({ subjectId: state.selectedSubjectId, defaultType: "pdf", defaultSource: "upload" });
+          case "open-item-form-current": {
+            const curType = (state.selectedType && state.selectedType !== "all") ? state.selectedType : "pdf";
+            const srcMode = (curType === "video") ? "link" : "upload";
+            openItemForm({ subjectId: state.selectedSubjectId, defaultType: curType, defaultSource: srcMode });
             break;
+          }
+          case "add-in-folder": {
+            const fKey = actionEl.dataset.folder || "pdf";
+            const srcMode = (fKey === "video") ? "link" : "upload";
+            openItemForm({ subjectId: id || state.selectedSubjectId, defaultType: fKey, defaultSource: srcMode });
+            break;
+          }
           case "upload-for-subject":   if (id) openItemForm({ subjectId: id, defaultType: "pdf", defaultSource: "upload" }); break;
           case "edit-item":            if (id) openItemForm({ editId: id }); break;
           case "delete-item":          if (id) deleteItem(id); break;
@@ -4559,9 +5976,13 @@ service firebase.storage {
           closeModal(state.openedModalStack[state.openedModalStack.length - 1]);
           return;
         }
-        if ((e.key === "Enter" || e.key === " ") && e.target.matches('.subject-card[data-action="select-subject"]')) {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches('.year-card[data-action="open-year"], .term-card[data-action="open-term"], .subject-card[data-action="open-subject"], .folder-card[data-action="open-folder"]')) {
           e.preventDefault();
-          selectSubject(e.target.dataset.id);
+          const act = e.target.dataset.action;
+          if (act === "open-year") openYear(e.target.dataset.year);
+          else if (act === "open-term") openTerm(e.target.dataset.year, e.target.dataset.term);
+          else if (act === "open-subject") openSubject(e.target.dataset.id);
+          else if (act === "open-folder") openFolder(e.target.dataset.folder);
           return;
         }
         if ((e.key === "Enter" || e.key === " ") && e.target.id === "uploadDropzone") {
@@ -4591,7 +6012,7 @@ service firebase.storage {
       document.getElementById("searchInput").addEventListener("input", (e) => handleSearch(e.target.value));
       document.getElementById("sortSelect").addEventListener("change", (e) => {
         state.sortBy = e.target.value;
-        renderItems();
+        renderItems(getActiveViewMode());
       });
 
       // نماذج الإدخال
@@ -4623,6 +6044,7 @@ service firebase.storage {
       });
 
       window.addEventListener("hashchange", applyDeepLinkFromHash);
+      window.addEventListener("popstate", applyDeepLinkFromHash);
       window.addEventListener("resize", syncStickyHeights);
       if (typeof ResizeObserver === "function") {
         const ro = new ResizeObserver(syncStickyHeights);
